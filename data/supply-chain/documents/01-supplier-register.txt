@@ -1,0 +1,11 @@
+FICTIONAL DEMO DATA - Supplier operations register SR-2026-11, revision 3.
+Effective date: 27 November 2026. Record owner: Procurement Operations.
+
+Northstar Components operates Penang Electronics Plant.
+Northstar Components operates Da Nang Electronics Plant.
+Meridian Circuits operates Johor Electronics Plant.
+Alpine Precision operates Brno Mechanical Plant.
+Cedar Power Systems operates Monterrey Power Plant.
+Harbor Microdevices operates Cebu Electronics Plant.
+
+A supplier and its individual factories are different entities. An incident at one factory does not establish that every factory operated by the supplier is disrupted. Component capability is maintained in the production records, and component approval is maintained in separate approved-supplier registers.

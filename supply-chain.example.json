@@ -1,0 +1,19 @@
+{
+  "subscriptionId": "00000000-0000-0000-0000-000000000000",
+  "resourceGroup": "GraphDemo",
+  "searchEndpoint": "https://replace-me.search.windows.net",
+  "storageAccount": "replaceme",
+  "cacheStorageAccount": "replaceme",
+  "container": "supply-chain-documents",
+  "sourceName": "supply-chain-ks",
+  "knowledgeBaseName": "supply-chain-kb",
+  "graphName": "supply-chain",
+  "sourceDescription": "Fictional supply-chain dependencies, sourcing approvals, and a factory disruption.",
+  "modelEndpoint": "https://replace-me.openai.azure.com",
+  "chatDeployment": "chat",
+  "chatModel": "gpt-5.6-luna",
+  "retrievalDeployment": "chat-responses",
+  "retrievalModel": "gpt-6-luna",
+  "embeddingDeployment": "embedding",
+  "embeddingModel": "text-embedding-3-small"
+}

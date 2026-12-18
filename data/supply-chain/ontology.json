@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "ex": "https://schema.search.azure.com/supplychain#"
+  },
+  "@graph": [
+    { "@id": "ex:Supplier", "@type": "owl:Class", "rdfs:comment": "A named business that supplies components and operates manufacturing factories." },
+    { "@id": "ex:Factory", "@type": "owl:Class", "rdfs:comment": "A named manufacturing plant, distinct from its supplier owner and city." },
+    { "@id": "ex:Component", "@type": "owl:Class", "rdfs:comment": "A named physical part with a component code, used in a product bill of materials." },
+    { "@id": "ex:Product", "@type": "owl:Class", "rdfs:comment": "A named finished product and its model code, distinct from its component parts." },
+    { "@id": "ex:Customer", "@type": "owl:Class", "rdfs:comment": "A named business purchasing finished products, not a component supplier." },
+    { "@id": "ex:Incident", "@type": "owl:Class", "rdfs:comment": "A named disruption with an incident identifier that affects a specific factory." },
+    { "@id": "ex:Place", "@type": "owl:Class", "rdfs:comment": "The city in which a factory is located." },
+    { "@id": "ex:operates", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Supplier" }, "rdfs:range": { "@id": "ex:Factory" }, "rdfs:comment": "The supplier operates the named manufacturing factory." },
+    { "@id": "ex:produces", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Factory" }, "rdfs:range": { "@id": "ex:Component" }, "rdfs:comment": "The factory is a recorded manufacturing source for the component. This does not establish current stock or spare capacity." },
+    { "@id": "ex:requires", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Product" }, "rdfs:range": { "@id": "ex:Component" }, "rdfs:comment": "The product bill of materials requires this component. The product is the subject; the component is the object." },
+    { "@id": "ex:purchases", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Customer" }, "rdfs:range": { "@id": "ex:Product" }, "rdfs:comment": "The customer purchases the finished product according to a customer contract." },
+    { "@id": "ex:affects", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Incident" }, "rdfs:range": { "@id": "ex:Factory" }, "rdfs:comment": "The incident explicitly affects this factory. Do not spread an incident to other factories of the same supplier without a supporting assertion." },
+    { "@id": "ex:approvedFor", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Supplier" }, "rdfs:range": { "@id": "ex:Component" }, "rdfs:comment": "The supplier has a recorded procurement approval for this exact component. Manufacturing capability alone is not approval; approval is not available capacity." },
+    { "@id": "ex:locatedIn", "@type": "owl:ObjectProperty", "rdfs:domain": { "@id": "ex:Factory" }, "rdfs:range": { "@id": "ex:Place" }, "rdfs:comment": "The named factory is located in this city." }
+  ]
+}

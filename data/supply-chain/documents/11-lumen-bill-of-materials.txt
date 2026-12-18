@@ -1,0 +1,8 @@
+FICTIONAL DEMO DATA - Product bill of materials BOM-MG500, revision 3.
+Product: Lumen Monitoring Gateway MG-500.
+Released: 23 November 2026. Record owner: Product Engineering.
+
+Lumen Monitoring Gateway MG-500 requires Nova Communications Module NM-510.
+Lumen Monitoring Gateway MG-500 requires Lyra Display Panel DP-200.
+
+This gateway uses a communications module and a display panel. Product dependencies, supplier ownership and factory incidents are maintained in different records. Shared supplier ownership alone is not a component dependency and does not establish that this product is exposed to a specific factory incident.

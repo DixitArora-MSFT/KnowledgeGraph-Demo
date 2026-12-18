@@ -1,0 +1,8 @@
+FICTIONAL DEMO DATA - Product bill of materials BOM-SA400, revision 2.
+Product: Summit Sorting Arm SA-400.
+Released: 23 November 2026. Record owner: Product Engineering.
+
+Summit Sorting Arm SA-400 requires Titan Actuator AC-120.
+Summit Sorting Arm SA-400 requires Atlas Power Unit PU-300.
+
+The product's dependencies are the actuator and power unit listed above. This document makes no operational assessment of any factory. A disruption assessment must establish an actual path through a required component, rather than treating all products bought by the same customer as affected.

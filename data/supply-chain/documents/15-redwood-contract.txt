@@ -1,0 +1,6 @@
+FICTIONAL DEMO DATA - Customer framework agreement CUST-RH-2026.
+Customer: Redwood Healthcare. Term: October 2026 to September 2027.
+
+Redwood Healthcare purchases Beacon Service Robot SR-300.
+
+The December planning schedule includes 18 service robots. This agreement identifies the purchased product only. The contract contains no stock balance, substitute-part authorization or confirmed delay notice. Establish any potential exposure through the separate product, manufacturing and incident records.

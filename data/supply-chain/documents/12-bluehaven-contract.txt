@@ -1,0 +1,7 @@
+FICTIONAL DEMO DATA - Customer framework agreement CUST-BL-2026.
+Customer: Bluehaven Logistics. Term: October 2026 to September 2027.
+
+Bluehaven Logistics purchases Aurora Warehouse Robot WR-100.
+Bluehaven Logistics purchases Summit Sorting Arm SA-400.
+
+The December planning schedule includes 40 warehouse robots and 12 sorting arms. Component sources are controlled through the product bills of materials and supplier registers, not this agreement. This contract does not state that either product is delayed. Assess exposure separately for each purchased product.

@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="30-minute customer demo: Foundry IQ knowledge graphs, graph-enabled sources, exact APIs, caching, Blob requirements, Azure architecture, plugin limitations and read-only Cytoscape visualization.">
+<title>Foundry IQ Entity Graph | 30-Minute Demo Guide</title>
+<style>
+:root{color-scheme:light;--ink:#172b44;--muted:#4e627a;--blue:#125bc4;--line:#dce5ef;--paper:#fff;--wash:#f3f7fc;--green:#146543;--amber:#805000}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.65 "Segoe UI",Arial,sans-serif}a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #be7600;outline-offset:4px}header{background:linear-gradient(115deg,#102b53,#125bc4);color:white;padding:48px max(26px,calc((100vw - 1200px)/2)) 42px}header p{max-width:850px;color:#e0edff;font-size:1.13rem}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:12px 0 18px;letter-spacing:-.03em}.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.badges{display:flex;flex-wrap:wrap;gap:8px}.badge{display:inline-block;padding:3px 11px;border:1px solid #ffffff55;border-radius:20px;font-size:.81rem}header button{background:white;color:#16345d;border:0;border-radius:7px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin-top:18px}.layout{max-width:1250px;margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:30px;padding:30px 24px 70px}aside{align-self:start;position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto;font-size:.87rem}aside strong{display:block;margin-bottom:10px}nav a{display:block;text-decoration:none;padding:5px 9px;border-left:2px solid var(--line);color:var(--muted)}nav a:hover{border-left-color:var(--blue);background:#e8f0fc;color:var(--blue)}main{min-width:0}section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:28px 30px;margin-bottom:22px;box-shadow:0 3px 10px #17345104}h2{font-size:1.55rem;line-height:1.3;margin:0 0 18px;letter-spacing:-.02em}h3{font-size:1.13rem;margin:26px 0 9px}h4{margin:20px 0 7px}p{margin:10px 0 15px}li{margin:7px 0}ol,ul{padding-left:23px}.lead{font-size:1.16rem}.small,figcaption{font-size:.86rem;color:var(--muted)}.callout{border-left:4px solid var(--blue);border-radius:0 7px 7px 0;padding:13px 17px;background:#edf4ff;margin:18px 0}.callout p:last-child{margin-bottom:0}.good{border-left-color:var(--green);background:#edf8f1}.note{border-left-color:#b77a14;background:#fff8e9}blockquote{margin:16px 0;padding:18px 21px;background:#f1f6ff;border-left:4px solid var(--blue);font-size:1.06rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.card{padding:16px 18px;border:1px solid var(--line);border-radius:9px}.card h3{margin-top:0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.91rem;margin:14px 0}caption{text-align:left;font-weight:700;margin-bottom:9px}th,td{text-align:left;vertical-align:top;padding:11px 12px;border:1px solid var(--line)}th{background:#edf3fa}td code{overflow-wrap:anywhere}code{font: .88em/1.55 Consolas,"Courier New",monospace;background:#edf2f8;padding:2px 5px;border-radius:4px}pre{background:#12243a;color:#e4efff;border:1px solid #233d5b;padding:17px 19px;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font: .83rem/1.6 Consolas,"Courier New",monospace}pre code{font:inherit;background:none;padding:0;color:inherit}details{border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:12px 15px}summary{cursor:pointer;font-weight:600}details pre:last-child{margin-bottom:2px}.method{font-weight:700;color:var(--green)}figure{margin:20px 0}svg{display:block;width:100%;height:auto}.flow{border:1px solid var(--line);border-radius:8px;padding:17px;background:#f8fbff;font-family:Consolas,"Courier New",monospace;font-size:.9rem;overflow-wrap:anywhere}.flow .line{margin:8px 0}.tag{display:inline-block;font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green);background:#e8f6ee;border-radius:4px;padding:2px 7px}.step{color:var(--blue);font-weight:700}.qa h3{margin-top:24px}.qa p{margin-top:4px}footer{color:var(--muted);font-size:.84rem;padding:4px 5px}header .small{color:#d8e7ff}.skip{position:absolute;left:8px;top:-60px;background:white;padding:8px;z-index:5}.skip:focus{top:8px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:20px 14px;gap:15px}aside{position:static;max-height:none;background:white;border:1px solid var(--line);border-radius:9px;padding:16px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:22px 19px}.grid{grid-template-columns:1fr}header{padding:32px 22px}}
+@media print{@page{margin:15mm}body{background:white;color:#111;font-size:10pt}header{background:white;color:#111;padding:0 0 12px;border-bottom:2px solid #125bc4}header p,header .small{color:#333}h1{font-size:25pt}.badge{border:1px solid #777}aside,.no-print{display:none!important}.layout{display:block;padding:18px 0;max-width:none}section{border:0;border-radius:0;box-shadow:none;padding:8px 0 18px;margin:0 0 16px;border-bottom:1px solid #bbb}h2,h3,h4,summary{break-after:avoid}tr,figure,.card{break-inside:avoid}pre{background:#f5f5f5;color:#111;border-color:#aaa;font-size:8pt;white-space:pre-wrap}.callout{background:#f4f4f4}.grid{display:block}.card{margin:10px 0}a{color:#124f9c}html{scroll-behavior:auto}footer{margin-top:18px}}
+.layout{max-width:1430px}.presenter{border:1px solid #bad0ed;border-radius:8px;padding:13px 17px;background:#f6faff;margin:15px 0}.presenter strong:first-child{color:#125bc4}.diagram-scroll{overflow:auto;border:1px solid var(--line);border-radius:9px;background:#fbfdff}.diagram-scroll svg{min-width:960px}.diagram-key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.82rem;color:var(--muted);margin:10px 0}.diagram-key span{border-left:4px solid;padding-left:8px}.diagram-button{font:inherit;font-size:.86rem;background:white;border:1px solid #b7c9e0;border-radius:6px;padding:7px 12px;color:#164b91;cursor:pointer}.run-card{border:2px solid #97bfaa;background:#fbfffc}.run-card h3{margin-top:24px}.time{white-space:nowrap;font-weight:700;color:#125bc4}.question-index td:first-child{width:37%}@media print{.diagram-scroll{overflow:visible;border:0}.diagram-scroll svg{min-width:0}.presenter{background:#f6f6f6}.run-card{border:0}.diagram-key{font-size:8pt}}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to the guide</a>
+<header>
+  <div class="eyebrow">30-minute customer demo &amp; presenter reference</div>
+  <h1>How our Foundry IQ<br>knowledge graph works</h1>
+  <p>Understand the graph, explain how it is created, show the existing relationships, and trace a natural-language result back to its documents. Every step uses our actual POC.</p>
+  <div class="badges"><span class="badge">Azure AI Search entity graph</span><span class="badge">Public Preview</span><span class="badge">C# / REST</span><span class="badge">Entra authentication</span><span class="badge">Reference: 29 November 2026</span></div>
+  <button type="button" class="no-print" id="print-guide">Print / Save as PDF</button>
+  <p class="small">Self-contained, offline reference. This page does not sign in, call Azure, run a model, or display live service health.</p>
+</header>
+<div class="layout">
+<aside aria-label="Guide contents"><strong>In this guide</strong><nav>
+<a href="#demo-roadmap">30-minute route &amp; question map</a>
+<a href="#overview">1. The 60-second explanation</a><a href="#concepts">2. Key terms</a><a href="#data">3. Our documents &amp; graph</a><a href="#architecture">4. Architecture &amp; resources</a><a href="#build">5. How the graph is built</a><a href="#query">6. How a question is answered</a><a href="#apis">7. Exact APIs &amp; JSON</a><a href="#models">8. Models &amp; capacity</a><a href="#prerequisites">9. Prerequisites</a><a href="#security">10. Identity &amp; networking</a><a href="#present">11. Customer presentation</a><a href="#operations">12. Freshness, cache &amp; cost</a><a href="#troubleshooting">13. Troubleshooting</a><a href="#boundaries">14. What this demo proves</a><a href="#faq">15. Customer questions</a><a href="#files">16. Files &amp; references</a>
+<a href="#existing-source">Existing sources: what can be reused?</a>
+<a href="#cache-details">Cache enabled vs. disabled</a>
+<a href="#plugin-blocker">Our machine's plugin blocker</a>
+<a href="#graph-viewer">Cytoscape: display, not graph editing</a>
+<a href="#supply-chain-demo">Business demo: supply-chain disruption</a>
+<a href="#run-demo">Final page: commands &amp; localhost</a>
+</nav><p class="small">Use your browser's Find command to locate a term. Expand the API request bodies for detailed reference. Printing expands them automatically.</p></aside>
+<main>
+<div class="callout note"><strong>Fresh customer setup:</strong> follow the numbered <a href="README.md">repository README</a> first. All commands below run from your clone's repository root. Resource names, endpoints, networking and counts in this presentation are <strong>historical demo snapshots, not customer settings or proof of a new deployment</strong>. Fresh provisioning generates separate employee and supply-chain configs and includes the separate retrieval deployment. Historical perimeter stages must not be reapplied.</div>
+<section id="demo-roadmap"><span class="tag">Presenter route</span><h2>A focused 30-minute demonstration</h2>
+<div class="callout good"><strong>For the richer customer demonstration:</strong> use the <a href="#supply-chain-demo">supply-chain disruption scenario</a> and its live Cytoscape viewer on <a href="http://127.0.0.1:5088/">port 5088</a>. It has 35 extracted entities and 52 relationships supported by 18 fictional business documents. The employee example below remains the small introductory reference and still runs separately on port 5087.</div>
+<p>Follow this route during the meeting. The API bodies and deeper explanations are reference material, not a script to read word for word. The graph is already built; do not rebuild resources during the demo.</p>
+<div class="table-wrap"><table><caption>Timing, technical point and evidence to show</caption><thead><tr><th>Time</th><th>Explain</th><th>Show</th></tr></thead><tbody>
+<tr><td class="time">0-3 min</td><td>What a knowledge graph is, and what Foundry IQ manages.</td><td><a href="#overview">The question and two-hop path</a>.</td></tr>
+<tr><td class="time">3-6 min</td><td>Documents supply facts; the ontology defines types and relationship meanings.</td><td><a href="#data">Two documents and the three entity types</a>.</td></tr>
+<tr><td class="time">6-10 min</td><td>Where ingestion, models, the graph, evidence and identities run.</td><td><a href="#architecture">Azure-icon architecture</a> and <a href="#build">the processing steps</a>.</td></tr>
+<tr><td class="time">10-14 min</td><td>Existing-source cases and the exact create/status/query API sequence.</td><td><a href="#existing-source">Reuse decision table</a> and <a href="#apis">source request</a>.</td></tr>
+<tr><td class="time">14-18 min</td><td>Why we enabled cache at creation; what no cache means; Blob prerequisites.</td><td><a href="#cache-details">Cache decision table</a> and <a href="#blob-checklist">Storage checklist</a>.</td></tr>
+<tr><td class="time">18-24 min</td><td>Why the official plugin cannot run here; how our read-only viewer works.</td><td><a href="#plugin-blocker">Exact local blocker</a>; then <a href="#graph-viewer">localhost graph, Seattle/Austin and source evidence</a>.</td></tr>
+<tr><td class="time">24-28 min</td><td>Natural language &rarr; native generated GQL &rarr; rows &rarr; hydrated references.</td><td>Run <a href="#run-native"><code>Show-Demo.ps1</code></a> once; explain <a href="#query">the returned traversal</a>.</td></tr>
+<tr><td class="time">28-30 min</td><td>What is proven, freshness limits and how to repeat the demo.</td><td><a href="#boundaries">Demonstrated boundaries</a> and <a href="#run-demo">the final command sheet</a>.</td></tr>
+</tbody></table></div>
+<details><summary>Find the answer to each customer question</summary><div class="table-wrap"><table class="question-index"><thead><tr><th>Question</th><th>Answer location</th></tr></thead><tbody>
+<tr><td>What is a knowledge graph in Foundry IQ?</td><td><a href="#overview">Definition</a>, <a href="#concepts">terms and boundaries</a>.</td></tr>
+<tr><td>Can an existing knowledge source be used?</td><td><a href="#existing-source">Documents, ordinary sources, deferred graph sources and knowledge bases are different cases</a>.</td></tr>
+<tr><td>Which process and API create the graph?</td><td><a href="#build">Managed ingestion</a> and <a href="#apis">exact REST requests</a>.</td></tr>
+<tr><td>Why cache? What if it is disabled?</td><td><a href="#cache-details">Creation-time decision, reprocessing and no-cache behavior</a>.</td></tr>
+<tr><td>What does Blob Storage need?</td><td><a href="#blob-checklist">Soft delete, versioning, GPv2, identity, network and source/cache separation</a>.</td></tr>
+<tr><td>Where is the graph created?</td><td><a href="#graph-location">Search graph index, not Storage or the model</a>.</td></tr>
+<tr><td>What is the POC architecture?</td><td><a href="#poc-architecture">Official Azure-icon diagram</a> with actual resources and routes.</td></tr>
+<tr><td>How do indexed documents become a graph?</td><td><a href="#extraction-detail">Chunking, model extraction, entity IDs, assertions and evidence</a>.</td></tr>
+<tr><td>What blocks the official plugin on this machine?</td><td><a href="#plugin-blocker">Windows ARM64 dependency-lock error</a>.</td></tr>
+<tr><td>What does Cytoscape.js change?</td><td><a href="#graph-viewer">Only the local visual presentation; no Azure graph changes</a>.</td></tr>
+<tr><td>How do I run everything?</td><td><a href="#run-demo">PowerShell, graph launcher and localhost commands at the end</a>.</td></tr>
+</tbody></table></div></details>
+</section>
+<section id="overview">
+<span class="tag">Start here</span><h2>1. The 60-second explanation</h2>
+<blockquote>"Our documents describe people, their employers, and the cities where those employers are located. Foundry IQ uses graph extraction in Azure AI Search to turn that text into connected facts. When we ask a question, Search uses a model to generate a graph query, follows the relationships, and returns matching facts with supporting document references."</blockquote>
+<p class="lead">The key idea: <strong>do not only look for similar words; follow the connections between things.</strong></p>
+<p>A <strong>knowledge graph</strong> stores facts as connected entities. Each entity has an identity and a type; each directed relationship states how one entity relates to another. In this Foundry IQ POC, Azure AI Search extracts those relationships from our Blob documents and manages a graph index that can be queried with GQL. Foundry IQ is the retrieval capability around that indexed knowledge; the graph is one way it can find evidence.</p>
+<div class="flow">Avery Chen <strong>&rarr; worksFor &rarr;</strong> Contoso Robotics <strong>&rarr; locatedIn &rarr;</strong> Seattle</div>
+<p>Question: <strong>"Which people work for organizations located in Seattle?"</strong><br>Answer from the graph: <strong>Avery Chen / Contoso Robotics / Seattle.</strong></p>
+<div class="callout good"><strong>What is doing the work?</strong> Azure AI Search manages extraction, the graph, and retrieval. The C# application sends requests and displays results. It does not implement its own language-model-to-GQL pipeline.</div>
+<h3>First: what is Foundry IQ?</h3>
+<p><strong>Think of Foundry IQ as the managed knowledge-retrieval layer between your application and your documents.</strong> In this demo, its knowledge source, knowledge base and graph capabilities are provided through Azure AI Search. Instead of asking a model to guess from general training knowledge, the application asks this layer to find relevant facts from the documents we supplied.</p>
+<p>"Knowledge" here means <strong>processed, searchable content and the relationships extracted from it</strong>. It is not a new model trained on our files, a chatbot's conversation memory, or a separate folder that magically understands every company document. We explicitly configure the source, processing, models and retrieval entry point.</p>
+<div class="flow">Your documents &rarr; knowledge source ingests them &rarr; searchable chunks + graph<br><br>Your question &rarr; knowledge base coordinates retrieval &rarr; matching facts + supporting sources &rarr; your application</div>
+<p>A Foundry Agent could consume retrieved knowledge in a larger application, but <strong>an agent is not required for this demo</strong>. Our C# application calls the knowledge base directly. It shows the returned evidence rather than asking a separate agent to write a final answer.</p>
+<p class="small">This is an <strong>entity knowledge graph</strong>: named things and explicit relationships. It is not Microsoft Graph, and this demo does not build a topic/community graph.</p>
+</section>
+
+<section id="concepts"><h2>2. Key terms, without the jargon</h2>
+<div class="table-wrap"><table><caption>The vocabulary you need for this demo</caption><thead><tr><th>Term</th><th>Simple meaning</th><th>Our example</th></tr></thead><tbody>
+<tr><td>Entity / node</td><td>A thing we want to know about.</td><td>Avery Chen, Contoso Robotics, Seattle.</td></tr>
+<tr><td>Entity type / label</td><td>The category of a thing.</td><td><code>Person</code>, <code>Organization</code>, <code>Place</code>.</td></tr>
+<tr><td>Relationship / edge</td><td>A directed connection between two things.</td><td>Avery <code>worksFor</code> Contoso.</td></tr>
+<tr><td>Triple</td><td>One fact: subject, relationship, object.</td><td>(Contoso Robotics, locatedIn, Seattle).</td></tr>
+<tr><td>Ontology</td><td>The types and relationship meanings we ask extraction to use. It describes the shape of the graph, not the actual employee facts.</td><td>A Person can work for an Organization; an Organization can be located in a Place.</td></tr>
+<tr><td>Knowledge source</td><td>The ingestion definition: where documents are, how to process them, and which ontology/models to use.</td><td><code>employees-ks</code>, pointing to our Blob container.</td></tr>
+<tr><td>Knowledge base</td><td>The retrieval entry point. It references the source and configures the query model and retrieval behavior.</td><td><code>employees-clean-kb</code>.</td></tr>
+<tr><td>Chunk / embedding</td><td>A chunk is a piece of document text. An embedding is a numeric representation useful for similarity search.</td><td>Text and vectors in <code>employees-ks-index</code>; vectors are not the graph's relationship edges.</td></tr>
+<tr><td>GQL / traversal</td><td>The graph query and the act of following its relationships.</td><td><code>MATCH</code> a person, their employer, and that employer's city.</td></tr>
+<tr><td>Multi-hop</td><td>Following more than one relationship.</td><td>Person &rarr; employer &rarr; city is two hops.</td></tr>
+<tr><td>Provenance / hydration</td><td>Provenance identifies the evidence. Hydration brings supporting source chunks into the response.</td><td>Graph rows, document snippets, chunk identifiers, and <code>blob_url</code> references.</td></tr>
+</tbody></table></div>
+<p><strong>Remember:</strong> the knowledge source builds the searchable assets. The knowledge base lets an application ask questions against them.</p>
+<h3>What each layer knows</h3>
+<div class="table-wrap"><table><caption>Do not confuse the document, source, graph, knowledge base and model</caption><thead><tr><th>Layer</th><th>What it holds or does</th><th>What it does not do</th></tr></thead><tbody>
+<tr><td>Document</td><td>The original assertion: "Avery Chen works for Contoso Robotics."</td><td>It is not already a database relationship.</td></tr>
+<tr><td>Knowledge source</td><td>The configured path from our Blob content into managed ingestion.</td><td>It is not the final natural-language answer.</td></tr>
+<tr><td>Graph and chunk indexes</td><td>The extracted relationships plus searchable text/evidence managed by Search.</td><td>They are not stored inside the language model.</td></tr>
+<tr><td>Knowledge base</td><td>References the source and coordinates retrieval using its configured model and instructions.</td><td>Creating it alone does not upload documents or extract the graph.</td></tr>
+<tr><td>Language models</td><td>One helps extract facts during ingestion; another helps plan a graph query at question time.</td><td>They do not replace the original source or make every extracted fact automatically true.</td></tr>
+<tr><td>Application</td><td>Sends the question and presents the retrieved rows and evidence.</td><td>Our application does not secretly supply a hardcoded model answer.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="data"><h2>3. Our documents and the graph they describe</h2>
+<p>The data is fictional. It is stored in the <code>employee-documents</code> container of our shared Storage account.</p>
+<div class="grid"><div class="card"><h3>roster.txt</h3><pre>Avery Chen works for Contoso Robotics.
+Contoso Robotics is located in Seattle.
+Jordan Davis works for Fabrikam Analytics.
+Fabrikam Analytics is located in Austin.</pre></div><div class="card"><h3>avery.txt</h3><pre>Avery Chen is employed by Contoso Robotics, an organization located in Seattle.</pre><p class="small">A second document supports the Seattle relationship. Multiple source assertions can support connected facts.</p></div></div>
+<figure><svg viewBox="0 0 900 280" role="img" aria-labelledby="graph-title graph-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="graph-title">The employee relationship graph</title><desc id="graph-desc">Avery Chen works for Contoso Robotics, located in Seattle. Jordan Davis works for Fabrikam Analytics, located in Austin. The Seattle question follows the first two-hop path.</desc>
+<defs><marker id="graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#125bc4"/></marker></defs>
+<rect x="12" y="30" width="230" height="84" rx="12" fill="#eaf2ff" stroke="#9abce9"/><rect x="335" y="30" width="230" height="84" rx="12" fill="#eaf7ef" stroke="#91c8a9"/><rect x="658" y="30" width="230" height="84" rx="12" fill="#fff5de" stroke="#d8bc75"/>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#172b44"><text x="127" y="64" font-size="19" font-weight="700">Avery Chen</text><text x="127" y="91" font-size="14">Person</text><text x="450" y="64" font-size="19" font-weight="700">Contoso Robotics</text><text x="450" y="91" font-size="14">Organization</text><text x="773" y="64" font-size="19" font-weight="700">Seattle</text><text x="773" y="91" font-size="14">Place</text></g>
+<path d="M244 77 H329 M567 77 H652" stroke="#125bc4" stroke-width="2.5" marker-end="url(#graph-arrow)"/><g font-family="Segoe UI,Arial,sans-serif" font-size="14" text-anchor="middle" fill="#125bc4"><text x="287" y="55">worksFor</text><text x="610" y="55">locatedIn</text></g>
+<rect x="12" y="173" width="230" height="80" rx="12" fill="#f1f4f8" stroke="#cad4e0"/><rect x="335" y="173" width="230" height="80" rx="12" fill="#f1f4f8" stroke="#cad4e0"/><rect x="658" y="173" width="230" height="80" rx="12" fill="#f1f4f8" stroke="#cad4e0"/>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle" fill="#4e627a"><text x="127" y="207" font-size="18">Jordan Davis</text><text x="127" y="233" font-size="14">Person</text><text x="450" y="207" font-size="18">Fabrikam Analytics</text><text x="450" y="233" font-size="14">Organization</text><text x="773" y="207" font-size="18">Austin</text><text x="773" y="233" font-size="14">Place</text><text x="287" y="196" font-size="14">worksFor</text><text x="610" y="196" font-size="14">locatedIn</text></g><path d="M244 218 H329 M567 218 H652" stroke="#125bc4" stroke-width="2" marker-end="url(#graph-arrow)"/>
+</svg><figcaption>Conceptual view, not a live status display. Both branches were verified by direct GQL and the read-only viewer. The separately recorded natural-language launcher verification used Seattle; this is not a claim that the Austin natural-language query was also run.</figcaption></figure>
+<h3>Our ontology is deliberately small</h3>
+<p><code>Person --worksFor--&gt; Organization --locatedIn--&gt; Place</code></p>
+<p>It is defined in <code>data\ontology.json</code> as constrained JSON-LD using OWL/RDFS terms. <code>owl:Class</code> declares a type; <code>owl:ObjectProperty</code> declares a relationship; <code>rdfs:domain</code> and <code>rdfs:range</code> describe the relationship's source and target types. This does not imply a general-purpose OWL reasoning engine is running.</p>
+<div class="callout"><strong>Why an ontology matters:</strong> we ask extraction to identify employment and employer location, rather than every possible fact in the documents. "Is employed by" can be represented as the same <code>worksFor</code> relationship. Extraction quality and entity matching still need validation.</div>
+</section>
+
+<section id="architecture"><h2>4. What runs where</h2>
+<figure aria-labelledby="architecture-caption"><div class="diagram-scroll">
+<svg id="poc-architecture" viewBox="0 0 1120 800" role="img" aria-labelledby="poc-title poc-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="poc-title">One graph. Two ways to use it.</title>
+<desc id="poc-desc">Build time: Azure AI Search reads Blob documents and calls Foundry models to extract relationships and create vectors. Search stores the graph and source chunks; Storage holds the enrichment cache. Query time: Show-Demo.ps1 uses the knowledge base and query model, while Show-Graph.ps1 uses a read-only C# backend and Cytoscape.js without model calls. Both use the same existing graph. Access uses Entra ID, managed identity and RBAC. No VNet or private endpoint is deployed.</desc>
+<defs>
+<marker id="poc-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#125bc4"/></marker>
+<marker id="poc-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#7943ad"/></marker>
+</defs>
+<rect width="1120" height="800" fill="#fbfdff"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#172b44">
+<text x="28" y="39" font-size="27" font-weight="700">One graph. Two ways to use it.</text>
+
+<rect x="20" y="67" width="1080" height="316" rx="13" fill="#f2f7ff" stroke="#c5d6ec"/>
+<text x="40" y="103" font-size="20" font-weight="700">1. Build the graph</text>
+
+<rect x="40" y="130" width="245" height="220" rx="11" fill="#fffaf0" stroke="#c99638" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBpZD0iZjJmMDQzNDktOGFlZS00NDEzLTg0YzktYTkwNTM2MTFiMzE5IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImFkNGM0Zjk2LTA5YWEtNGY5MS1iYTEwLTVjYjhhZDUzMGY3NCIgeDE9IjkiIHkxPSIxNS44MyIgeDI9IjkiIHkyPSI1Ljc5IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjNiM2IzIiAvPjxzdG9wIG9mZnNldD0iMC4yNiIgc3RvcC1jb2xvcj0iI2MxYzFjMSIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNmU2ZTYiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHRpdGxlPkljb24tc3RvcmFnZS04NjwvdGl0bGU+PHBhdGggZD0iTS41LDUuNzloMTdhMCwwLDAsMCwxLDAsMHY5LjQ4YS41Ny41NywwLDAsMS0uNTcuNTdIMS4wN2EuNTcuNTcsMCwwLDEtLjU3LS41N1Y1Ljc5QTAsMCwwLDAsMSwuNSw1Ljc5WiIgZmlsbD0idXJsKCNhZDRjNGY5Ni0wOWFhLTRmOTEtYmExMC01Y2I4YWQ1MzBmNzQpIiAvPjxwYXRoIGQ9Ik0xLjA3LDIuMTdIMTYuOTNhLjU3LjU3LDAsMCwxLC41Ny41N1Y1Ljc5YTAsMCwwLDAsMSwwLDBILjVhMCwwLDAsMCwxLDAsMFYyLjczQS41Ny41NywwLDAsMSwxLjA3LDIuMTdaIiBmaWxsPSIjMzdjMmIxIiAvPjxwYXRoIGQ9Ik0yLjgxLDYuODlIMTUuMThhLjI3LjI3LDAsMCwxLC4yNi4yN3YxLjRhLjI3LjI3LDAsMCwxLS4yNi4yN0gyLjgxYS4yNy4yNywwLDAsMS0uMjYtLjI3VjcuMTZBLjI3LjI3LDAsMCwxLDIuODEsNi44OVoiIGZpbGw9IiNmZmYiIC8+PHBhdGggZD0iTTIuODIsOS42OEgxNS4xOWEuMjcuMjcsMCwwLDEsLjI2LjI3djEuNDFhLjI3LjI3LDAsMCwxLS4yNi4yN0gyLjgyYS4yNy4yNywwLDAsMS0uMjYtLjI3VjEwQS4yNy4yNywwLDAsMSwyLjgyLDkuNjhaIiBmaWxsPSIjMzdjMmIxIiAvPjxwYXRoIGQ9Ik0yLjgyLDEyLjVIMTUuMTlhLjI3LjI3LDAsMCwxLC4yNi4yN3YxLjQxYS4yNy4yNywwLDAsMS0uMjYuMjdIMi44MmEuMjcuMjcsMCwwLDEtLjI2LS4yN1YxMi43N0EuMjcuMjcsMCwwLDEsMi44MiwxMi41WiIgZmlsbD0iIzI1ODI3NyIgLz48L3N2Zz4=" x="60" y="150" width="42" height="42" preserveAspectRatio="xMidYMid meet"/>
+<text x="115" y="179" font-size="19" font-weight="700">Azure Storage</text>
+<text x="60" y="218" font-size="17" font-weight="700">Original documents</text>
+<text x="60" y="243" font-size="15">roster.txt + avery.txt</text>
+<path d="M60 262 H265" stroke="#e1c68e"/>
+<text x="60" y="291" font-size="17" font-weight="700">Enrichment cache</text>
+<text x="60" y="317" font-size="14">Reusable processing output</text>
+
+<path d="M287 225 H376" stroke="#125bc4" stroke-width="2.5" marker-end="url(#poc-blue)"/>
+<text x="311" y="209" font-size="14" fill="#125bc4">Read</text>
+
+<rect x="380" y="130" width="355" height="220" rx="11" fill="white" stroke="#6396d0" stroke-width="1.7"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBpZD0iZjQ3MGUxMTItZjFkOC00YzE4LWEzODEtOWI1NGUxMWE5Y2EzIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgdmlld0JveD0iMCAwIDE4IDE4Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImIxOThmOWFkLTIyNGUtNGYzNy05OWJiLWYxYzVhMjBkMzkxNiIgeDE9IjkiIHkxPSIwLjM2IiB4Mj0iOSIgeTI9IjE4LjMxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwLjE4IiBzdG9wLWNvbG9yPSIjNWVhMGVmIiAvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwNzhkNCIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48dGl0bGU+SWNvbi13ZWItNDQ8L3RpdGxlPjxwYXRoIGQ9Ik0xOCwxMS4zMmE0LjEyLDQuMTIsMCwwLDAtMy41MS00LDUuMTUsNS4xNSwwLDAsMC01LjI1LTUsNS4yNSw1LjI1LDAsMCwwLTUsMy40OUE0Ljg2LDQuODYsMCwwLDAsMCwxMC41OWE1LDUsMCwwLDAsNS4wNyw0LjgybC40NCwwaDguMjFhLjc4Ljc4LDAsMCwwLC4yMiwwQTQuMTMsNC4xMywwLDAsMCwxOCwxMS4zMloiIGZpbGw9InVybCgjYjE5OGY5YWQtMjI0ZS00ZjM3LTk5YmItZjFjNWEyMGQzOTE2KSIgLz48cGF0aCBkPSJNMTIuMzMsNi41OWEzLjA3LDMuMDcsMCwwLDAtNS42MS44NSwzLjE2LDMuMTYsMCwwLDAsLjMzLDIuMjdMNC43MSwxMi4wOGEuNzkuNzksMCwwLDAsMCwxLjEyLjc4Ljc4LDAsMCwwLC41Ni4yMy43Ni43NiwwLDAsMCwuNTYtLjIzbDIuMzMtMi4zNmEzLjE0LDMuMTQsMCwwLDAsLjgxLjMzLDMuMDgsMy4wOCwwLDAsMCwzLjM2LTQuNThabS0uNTQsMi4xQTIuMTYsMi4xNiwwLDAsMSw5LjcsMTAuMzRhMS43OSwxLjc5LDAsMCwxLS41MS0uMDcsMS44NywxLjg3LDAsMCwxLS43LS4zMiwyLjEzLDIuMTMsMCwwLDEtLjU2LS41NiwyLjE3LDIuMTcsMCwwLDEtLjMxLTEuNzNBMi4xNCwyLjE0LDAsMCwxLDkuNyw2YTIuMzEsMi4zMSwwLDAsMSwuNTIuMDYsMi4xOCwyLjE4LDAsMCwxLDEuMzIsMUEyLjEzLDIuMTMsMCwwLDEsMTEuNzksOC42OVoiIGZpbGw9IiNmMmYyZjIiIC8+PGVsbGlwc2UgY3g9IjkuNjkiIGN5PSI4LjE4IiByeD0iMi4xNSIgcnk9IjIuMTYiIGZpbGw9IiM4M2I5ZjkiIC8+PC9zdmc+" x="400" y="150" width="42" height="42" preserveAspectRatio="xMidYMid meet"/>
+<text x="455" y="179" font-size="20" font-weight="700">Azure AI Search</text>
+<text x="400" y="218" font-size="16">Knowledge source + managed ingestion</text>
+<text x="400" y="244" font-size="15">Extract entities and relationships</text>
+<rect x="400" y="270" width="315" height="61" rx="7" fill="#e9f7ef" stroke="#8cbea2"/>
+<text x="415" y="296" font-size="17" font-weight="700">Stored graph + source chunks</text>
+<text x="415" y="318" font-size="14">Managed by Azure AI Search</text>
+
+<path d="M737 225 H826" stroke="#7943ad" stroke-width="2.5" marker-end="url(#poc-violet)"/>
+<text x="768" y="209" font-size="14" fill="#7943ad">Call</text>
+
+<rect x="830" y="130" width="245" height="220" rx="11" fill="#faf3ff" stroke="#b28bcc" stroke-width="1.5"/>
+<image href="data:image/svg+xml;base64,PHN2ZyBpZD0idXVpZC00NDRkYzYzNS1mYzQzLTQ2YzUtYWRkNC05MmQzMTMyN2FiZjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwIDAgMTggMTgiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC1lYjJhYzA1My04MmZjLTQ3NDItYWQzNy05MWQxMTg5MzM3ZmEiIHgxPSI2Ljk0IiB5MT0iMjQyLjM4IiB4Mj0iLjQ4IiB5Mj0iMjQyLjM4IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjU4KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRmNDJmZCIgLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNzI3NGZmIiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLWEzNjZiZTZlLTE1NzctNDVlNS1hNDM3LTRjNDAxNDUzNDg5NCIgeDE9IjcuOTciIHkxPSIyNTIuMjQiIHgyPSItLjMzIiB5Mj0iMjQ1LjEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyNTgpIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNGY0MmZkIiAvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJjMDhhYyIgLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC03YzUxM2UyMy1iYTA0LTQxNjItOWViYy1iNTBhNTZhNzNjMzUiIHgxPSI2LjgyIiB5MT0iMjUzLjY5IiB4Mj0iMS4yIiB5Mj0iMjQzLjc1IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjU4KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzcyNzRmZiIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYzA4YWMiIHN0b3Atb3BhY2l0eT0iMCIgLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC00Yjk0OTI2ZS01ZGUwLTRhZWYtYWEyNi04YjI4Y2UxZDdhZWUiIHgxPSI3Ljc4IiB5MT0iMjU1LjU0IiB4Mj0iMS44NSIgeTI9IjI1NS4xNCIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI1OCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5MTg5ZjciIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDEzNWU5IiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLTk1ZjUxMjZiLTM1OGMtNGYyNy04YTZmLTY4NWM2NzI5ZThhNCIgeDE9IjUuMyIgeTE9IjI1Ny45OCIgeDI9IjIuNDgiIHkyPSIyNTIuOTkiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyNTgpIHNjYWxlKDEgLTEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzcyNzRmZiIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZjQyZmQiIC8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InV1aWQtMjhiNzBkNWItYTlkZS00MzJlLWI3NjEtMjAzYTJjOGEyYzQ5IiB4MT0iOS4yNSIgeTE9IjI1Ny45MyIgeDI9IjEwLjAyIiB5Mj0iMjQ3LjY1IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjU4KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzJjMDhhYyIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ZjQyZmQiIC8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InV1aWQtYjNmMTQ4YmYtNDdlMC00ZjhhLWFhMmItNTRmYTc4NDBlYzFkIiB4MT0iMTIuNDEiIHkxPSIyNDcuNjgiIHgyPSI2LjU4IiB5Mj0iMjU3LjU3IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjU4KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzcyNzRmZiIgLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyYzA4YWMiIHN0b3Atb3BhY2l0eT0iMCIgLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0idXVpZC1iMjc2M2Y3Mi1iNmY3LTQ5MjctYWJkNy1hODYwYjcyOWU2YWIiIHgxPSIxNy4yMSIgeTE9IjI0Ni41NCIgeDI9IjEzLjgzIiB5Mj0iMjUxLjE0IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMjU4KSBzY2FsZSgxIC0xKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiM3Mjc0ZmYiIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGY0MmZkIiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLTM5YmEwYTFkLWEzOWEtNGQxMy05YTVjLWFlY2YyOWViNjM2OCIgeDE9IjguNTkiIHkxPSIyNDguMDQiIHgyPSIxMC45MiIgeTI9IjI0My42MiIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI1OCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0ZjQyZmQiIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmMwOGFjIiAvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ1dWlkLTkyOWFjNjhlLTg3ZmItNGM2Zi1iZjliLTQ5YjI1NDYwZTJjZiIgeDE9IjUuNzciIHkxPSIyNDguMTIiIHgyPSIxNC4yNyIgeTI9IjI0My4zOSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgwIDI1OCkgc2NhbGUoMSAtMSkiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3Mjc0ZmYiIC8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmMwOGFjIiBzdG9wLW9wYWNpdHk9IjAiIC8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZD0iTTYuNzcsMTQuNThjLjEsMCwuMTguMDkuMTguMTktLjA5LDEuNzgtMS41MSwyLjk5LTMuMDksMi45OS0uMjgsMC0uNTYtLjA4LS43OS0uMjEtLjI0LS4xNC0uNDQtLjM0LS41OC0uNThsLTEuMzctMi4zOC0uNjMtMS4wOGMuMzkuNjcsMS4xLDEuMDgsMS44OCwxLjA4aDQuNDJaIiBmaWxsPSJ1cmwoI3V1aWQtZWIyYWMwNTMtODJmYy00NzQyLWFkMzctOTFkMTE4OTMzN2ZhKSIgLz48cGF0aCBkPSJNMi44MywxNC4xOGMtLjEuMTguMDMuNC4yMy40aC0uNzFjLS43NywwLTEuNDktLjQxLTEuODgtMS4wOC0uMjgtLjQ5LS4yOC0xLjEsMC0xLjU5TDUuMzksMy4zOWMuMDUtLjA5LjE3LS4xMS4yNS0uMDYuOTIuNiwxLjQzLDEuNjEsMS40MywyLjY1LDAsLjU0LS4xNCwxLjA4LS40MywxLjU4bC0zLjgyLDYuNjFoMFoiIGZpbGw9InVybCgjdXVpZC1hMzY2YmU2ZS0xNTc3LTQ1ZTUtYTQzNy00YzQwMTQ1MzQ4OTQpIiAvPjxwYXRoIGQ9Ik0yLjgzLDE0LjE4Yy0uMS4xOC4wMy40LjIzLjRoLS43MWMtLjc3LDAtMS40OS0uNDEtMS44OC0xLjA4LS4yOC0uNDktLjI4LTEuMSwwLTEuNTlMNS4zOSwzLjM5Yy4wNS0uMDkuMTctLjExLjI1LS4wNi45Mi42LDEuNDMsMS42MSwxLjQzLDIuNjUsMCwuNTQtLjE0LDEuMDgtLjQzLDEuNThsLTMuODIsNi42MWgwWiIgZmlsbD0idXJsKCN1dWlkLTdjNTEzZTIzLWJhMDQtNDE2Mi05ZWJjLWI1MGE1NmE3M2MzNSkiIC8+PHBhdGggZD0iTTMuNTUsNS4xNmMtLjA1LjA5LS4xNi4xMS0uMjUuMDYtMS40OS0uOTctMS44My0yLjgtMS4wNC00LjE3LjE0LS4yNS4zNC0uNDQuNTgtLjU4LjI0LS4xNC41MS0uMjEuNzktLjIxaDRjLS43NywwLTEuNDkuNDEtMS44OCwxLjA4bC0yLjIxLDMuODJaIiBmaWxsPSJ1cmwoI3V1aWQtNGI5NDkyNmUtNWRlMC00YWVmLWFhMjYtOGIyOGNlMWQ3YWVlKSIgLz48cGF0aCBkPSJNMy41NSw1LjE2Yy0uMDUuMDktLjE2LjExLS4yNS4wNi0xLjQ5LS45Ny0xLjgzLTIuOC0xLjA0LTQuMTcuMTQtLjI1LjM0LS40NC41OC0uNTguMjQtLjE0LjUxLS4yMS43OS0uMjFoNGMtLjc3LDAtMS40OS40MS0xLjg4LDEuMDhsLTIuMjEsMy44MloiIGZpbGw9InVybCgjdXVpZC05NWY1MTI2Yi0zNThjLTRmMjctOGE2Zi02ODVjNjcyOWU4YTQpIiAvPjxwYXRoIGQ9Ik01Ljg2LDEuOTRjLS4xLS4xOC0uMzYtLjE4LS40NiwwbC4zNS0uNjFjLjM5LS42NywxLjEtMS4wOCwxLjg4LTEuMDguNTcsMCwxLjA5LjMsMS4zNy43OWw0LjkyLDguNTFjLjA1LjA5LjAyLjItLjA3LjI1LS45OC40OS0yLjExLjQzLTMuMDEtLjA5LS40Ny0uMjctLjg3LS42Ni0xLjE2LTEuMTZMNS44NiwxLjk0aDBaIiBmaWxsPSJ1cmwoI3V1aWQtMjhiNzBkNWItYTlkZS00MzJlLWI3NjEtMjAzYTJjOGEyYzQ5KSIgLz48cGF0aCBkPSJNNS44NiwxLjk0Yy0uMS0uMTgtLjM2LS4xOC0uNDYsMGwuMzUtLjYxYy4zOS0uNjcsMS4xLTEuMDgsMS44OC0xLjA4LjU3LDAsMS4wOS4zLDEuMzcuNzlsNC45Miw4LjUxYy4wNS4wOS4wMi4yLS4wNy4yNS0uOTguNDktMi4xMS40My0zLjAxLS4wOS0uNDctLjI3LS44Ny0uNjYtMS4xNi0xLjE2TDUuODYsMS45NGgwWiIgZmlsbD0idXJsKCN1dWlkLWIzZjE0OGJmLTQ3ZTAtNGY4YS1hYTJiLTU0ZmE3ODQwZWMxZCkiIC8+PHBhdGggZD0iTTEzLjMyLDcuMDhjLS4wNS0uMDktLjAyLS4yLjA3LS4yNSwxLjU5LS44MSwzLjM0LS4xOSw0LjEzLDEuMTkuMTQuMjUuMjEuNTIuMjEuNzlzLS4wNy41NS0uMjEuNzlsLTEuMzcsMi4zOC0uNjMsMS4wOGMuMzktLjY3LjM5LTEuNSwwLTIuMTdsLTIuMjEtMy44MmgwWiIgZmlsbD0idXJsKCN1dWlkLWIyNzYzZjcyLWI2ZjctNDkyNy1hYmQ3LWE4NjBiNzI5ZTZhYikiIC8+PHBhdGggZD0iTTE0Ljk0LDEwLjY5Yy4yLDAsLjMzLS4yMi4yMy0uNGwuMzUuNjFjLjM5LjY3LjM5LDEuNSwwLDIuMTctLjI4LjQ5LS44MS43OS0xLjM3Ljc5SDQuMzJjLS4xLDAtLjE4LS4wOS0uMTgtLjE5LjA2LTEuMS42OC0yLjA0LDEuNTgtMi41Ni40Ny0uMjcsMS4wMS0uNDIsMS41OS0uNDJoNy42MywwWiIgZmlsbD0idXJsKCN1dWlkLTM5YmEwYTFkLWEzOWEtNGQxMy05YTVjLWFlY2YyOWViNjM2OCkiIC8+PHBhdGggZD0iTTE0Ljk0LDEwLjY5Yy4yLDAsLjMzLS4yMi4yMy0uNGwuMzUuNjFjLjM5LjY3LjM5LDEuNSwwLDIuMTctLjI4LjQ5LS44MS43OS0xLjM3Ljc5SDQuMzJjLS4xLDAtLjE4LS4wOS0uMTgtLjE5LjA2LTEuMS42OC0yLjA0LDEuNTgtMi41Ni40Ny0uMjcsMS4wMS0uNDIsMS41OS0uNDJoNy42MywwWiIgZmlsbD0idXJsKCN1dWlkLTkyOWFjNjhlLTg3ZmItNGM2Zi1iZjliLTQ5YjI1NDYwZTJjZikiIC8+PC9zdmc+" x="850" y="150" width="42" height="42" preserveAspectRatio="xMidYMid meet"/>
+<text x="904" y="179" font-size="18" font-weight="700">Foundry models</text>
+<text x="850" y="218" font-size="17" font-weight="700">During ingestion</text>
+<text x="850" y="244" font-size="14">Extract facts + create vectors</text>
+<text x="850" y="286" font-size="17" font-weight="700">When asking a question</text>
+<text x="850" y="312" font-size="14">Query model generates GQL</text>
+
+<rect x="20" y="402" width="1080" height="271" rx="13" fill="white" stroke="#c5d6ec"/>
+<text x="40" y="434" font-size="20" font-weight="700">2. Use the existing graph</text>
+<text x="40" y="460" font-size="14" fill="#4e627a">No graph rebuild is needed.</text>
+<path d="M557 351 V455" stroke="#125bc4" stroke-width="2.5" fill="none"/>
+<path d="M557 455 H290 V490" stroke="#125bc4" stroke-width="2.5" fill="none" marker-end="url(#poc-blue)"/>
+<path d="M557 455 H830 V490" stroke="#125bc4" stroke-width="2.5" fill="none" marker-end="url(#poc-blue)"/>
+<text x="578" y="417" font-size="15" fill="#125bc4">Both routes read the same stored graph</text>
+
+<rect x="40" y="495" width="500" height="156" rx="10" fill="#f4f7ff" stroke="#a5bce1"/>
+<text x="60" y="524" font-size="20" font-weight="700">Ask in PowerShell</text>
+<text x="60" y="552" font-family="Consolas,Courier New,monospace" font-size="17">Show-Demo.ps1</text>
+<text x="60" y="581" font-size="16">Knowledge base + query model &#8594; GQL</text>
+<text x="60" y="607" font-size="16">Returns matching facts + source evidence</text>
+<text x="60" y="635" font-size="14" font-weight="700" fill="#7943ad">Uses model calls</text>
+
+<rect x="580" y="495" width="500" height="156" rx="10" fill="#eff9f3" stroke="#8cbea2"/>
+<text x="600" y="524" font-size="20" font-weight="700">View in the browser</text>
+<text x="600" y="552" font-family="Consolas,Courier New,monospace" font-size="17">Show-Graph.ps1</text>
+<text x="600" y="581" font-size="16">C# backend &#8594; Cytoscape.js</text>
+<text x="600" y="607" font-size="16">Displays the graph; no Azure changes</text>
+<text x="600" y="635" font-size="14" font-weight="700" fill="#146543">No model calls | 127.0.0.1:5087</text>
+
+<rect x="20" y="696" width="1080" height="88" rx="11" fill="#f2f3ff" stroke="#bfc9df"/>
+<image href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0idXVpZC1mOGQ0ZDM5Mi03YzEyLTRiZDktYmFmZi02NmZiZjc4MTRiOTEiIGRhdGEtbmFtZT0iTGF5ZXIgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCI+CiAgPHBhdGggZD0ibTMuODAyLDE0LjAzMmMuMzg4LjI0MiwxLjAzMy41MTEsMS43MTUuNTExLjYyMSwwLDEuMTk4LS4xOCwxLjY3Ni0uNDg3LDAsMCwuMDAxLDAsLjAwMi0uMDAxbDEuODA1LTEuMTI4djQuMDczYy0uMjg2LDAtLjU3NC0uMDc4LS44MjQtLjIzNGwtNC4zNzQtMi43MzRaIiBmaWxsPSIjMjI1MDg2Ii8+CiAgPHBhdGggZD0ibTcuODUzLDEuNTA3TC4zNTMsOS45NjdjLS41NzkuNjU0LS40MjgsMS42NDIuMzIzLDIuMTExLDAsMCwyLjc3NiwxLjczNSwzLjEyNiwxLjk1NC4zODguMjQyLDEuMDMzLjUxMSwxLjcxNS41MTEuNjIxLDAsMS4xOTgtLjE4LDEuNjc2LS40ODcsMCwwLC4wMDEsMCwuMDAyLS4wMDFsMS44MDUtMS4xMjgtNC4zNjQtMi43MjgsNC4zNjUtNC45MjRWMXMwLDAsMCwwYy0uNDI0LDAtLjg0Ny4xNjktMS4xNDcuNTA3WiIgZmlsbD0iIzZkZiIvPgogIDxwb2x5Z29uIHBvaW50cz0iNC42MzYgMTAuMTk5IDQuNjg4IDEwLjIzMSA5IDEyLjkyNyA5LjAwMSAxMi45MjcgOS4wMDEgMTIuOTI3IDkuMDAxIDUuMjc2IDkgNS4yNzUgNC42MzYgMTAuMTk5IiBmaWxsPSIjY2JmOGZmIi8+CiAgPHBhdGggZD0ibTE3LjMyNCwxMi4wNzhjLjc1MS0uNDY5LjkwMi0xLjQ1Ny4zMjMtMi4xMTFsLTQuOTIxLTUuNTUxYy0uMzk3LS4xODUtLjg0Mi0uMjkxLTEuMzEzLS4yOTEtLjkyNSwwLTEuNzUyLjM5OS0yLjMwMiwxLjAyNmwtLjEwOS4xMjNoMHM0LjM2NCw0LjkyNCw0LjM2NCw0LjkyNGgwczAsMCwwLDBsLTQuMzY1LDIuNzI4djQuMDczYy4yODcsMCwuNTczLS4wNzguODIzLS4yMzRsNy41LTQuNjg4WiIgZmlsbD0iIzA3NDc5MyIvPgogIDxwYXRoIGQ9Im05LjAwMSwxdjQuMjc1cy4xMDktLjEyMy4xMDktLjEyM2MuNTUtLjYyNywxLjM3Ny0xLjAyNiwyLjMwMi0xLjAyNi40NzIsMCwuOTE2LjEwNywxLjMxMy4yOTFsLTIuNTc5LTIuOTA5Yy0uMjk5LS4zMzgtLjcyMy0uNTA3LTEuMTQ2LS41MDdaIiBmaWxsPSIjMDI5NGU0Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSIxMy4zNjUgMTAuMTk5IDEzLjM2NSAxMC4xOTkgMTMuMzY1IDEwLjE5OSA5LjAwMSA1LjI3NiA5LjAwMSAxMi45MjYgMTMuMzY1IDEwLjE5OSIgZmlsbD0iIzk2YmNjMiIvPgo8L3N2Zz4=" x="40" y="718" width="42" height="42" preserveAspectRatio="xMidYMid meet"/>
+<text x="99" y="724" font-size="17" font-weight="700">Access: Entra ID + Search managed identity + RBAC</text>
+<text x="99" y="751" font-size="15">Current POC: public authenticated Search/model endpoints; no VNet or private endpoints.</text>
+<text x="99" y="774" font-size="14" fill="#4e627a">Storage and Logs remain NSP-protected. Full identity and network details are below.</text>
+</g>
+</svg></div>
+<figcaption id="architecture-caption">Build once, then use the same graph in two ways. Search stores the graph and source chunks; Storage holds the documents and enrichment cache. Model calls are used for ingestion and natural-language queries, not by the read-only Cytoscape viewer. Resource names, APIs and security details are listed below.</figcaption>
+<button type="button" class="diagram-button no-print" id="download-architecture">Save full-size architecture SVG</button>
+</figure>
+<div class="grid"><div class="card"><h3>Build time: documents become a graph</h3><div class="flow"><div class="line">Blob documents + inline ontology</div><div class="line">&darr; Azure AI Search managed ingestion</div><div class="line">Text chunks + embeddings + extracted facts</div><div class="line">&darr;</div><div class="line">Chunk index + managed graph index</div></div><p class="small">Source documents and ingestion cache live in Storage. Search owns the generated indexes and pipeline.</p></div><div class="card"><h3>Query time: a question becomes a traversal</h3><div class="flow"><div class="line">Presenter &rarr; C# application</div><div class="line">&darr; Entra-authenticated retrieve request</div><div class="line">Search knowledge base &harr; query model</div><div class="line">&darr; native graph_search / GQL</div><div class="line">Managed graph + supporting chunks</div><div class="line">&darr; graph rows + source references</div></div></div></div>
+<div class="table-wrap"><table><caption>Historical demonstration resource snapshot - not customer settings</caption><thead><tr><th>Component</th><th>Name</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Resource group / region</td><td><code>GraphDemo</code> / West US 3</td><td>Holds the demo resources. Model deployments use GlobalStandard processing.</td></tr>
+<tr><td>Azure AI Search</td><td><code>graphdemo-search-1fa00cf9</code></td><td>Serverless deployment; hosts the source, knowledge base, generated pipeline, chunk index and graph index.</td></tr>
+<tr><td>Shared Storage</td><td><code>gdsrc1fa00cf9</code></td><td>Original files plus a separate cache Blob container and Table. The cache is not another source corpus.</td></tr>
+<tr><td>Foundry model account</td><td><code>graphdemo-model-1fa00cf9</code></td><td>Hosts the three model deployments used for ingestion, embeddings and retrieval.</td></tr>
+<tr><td>Foundry project</td><td><code>graphdemo-model-1fa00cf9-project</code></td><td>Portal workspace. The C# application does not invoke a Foundry Agent.</td></tr>
+<tr><td>Knowledge source</td><td><code>employees-ks</code></td><td>Graph-enabled Blob ingestion definition.</td></tr>
+<tr><td>Active knowledge base</td><td><code>employees-clean-kb</code></td><td>The actual natural-language retrieval target in <code>demo.local.json</code>.</td></tr>
+<tr><td>Generated indexes</td><td><code>employees-ks-index</code><br><code>employees-ks-graph-index</code></td><td>Document chunks/vectors and managed entity graph, respectively.</td></tr>
+<tr><td>Original network perimeter</td><td><code>graphdemo-nsp-1fa00cf9</code></td><td>Enforced associations for Storage and Log Analytics only.</td></tr>
+<tr><td>Log Analytics</td><td><code>graphdemo-logs-1fa00cf9</code></td><td>Original-perimeter diagnostics; not a complete model-token audit or end-to-end application trace.</td></tr>
+</tbody></table></div>
+<p>The unused second model perimeter and empty Event Grid topic were removed. The working flow does not depend on them. Older test knowledge bases remain, but the launcher uses <strong>employees-clean-kb</strong>.</p>
+<h3 id="graph-location">Where exactly is the graph created?</h3>
+<p>In the <strong>Azure AI Search service</strong>, as the source-owned graph index <code>employees-ks-graph-index</code>. Our returned index has an edge-list graph profile: assertions carry subject/object entity IDs, types, predicate, confidence and source chunk/parent identifiers. The graph query engine presents these as entities and traversable relationships. It is not a Neo4j store and there is no separate <code>/graphs/create</code> call in our flow.</p>
+<p>The companion <code>employees-ks-index</code> holds text chunks, vectors and evidence metadata. Original documents and the ingestion cache remain in <code>gdsrc1fa00cf9</code>; the models do not store the graph. The viewer holds only a bounded in-memory snapshot and layout. Deleting the knowledge source would remove its generated Search assets, including the graph, but not the original Blob documents; viewing does not do any deletion.</p>
+<p>Our graph profile's <code>provenanceIndexName</code> points to <code>employees-ks-index</code>. This is the link between graph assertions and supporting indexed text: <code>edgeId</code> identifies an assertion, and <code>chunkId</code> identifies the corresponding chunk record for hydration.</p>
+<div class="callout note"><strong>No VNet/private endpoints are deployed for this demo path.</strong> Search and model endpoints are public but require authorized Entra identities. Storage and Logs use NSP rules. NSP is not the same thing as a private endpoint.</div>
+</section>
+
+<section id="build"><h2>5. How the graph is built</h2>
+<ol>
+<li><strong>Put the documents in Blob Storage.</strong> Our two text files are the original evidence, not prewritten graph rows.</li>
+<li><strong>Define the ontology.</strong> Our JSON-LD describes Person, Organization, Place, worksFor and locatedIn.</li>
+<li><strong>Create a graph-enabled knowledge source.</strong> Send a <code>PUT /knowledgesources(...)</code> request with the Blob location, ingestion models, cache and <code>graphExtraction</code> settings. Our ontology is supplied at creation.</li>
+<li><strong>Search generates the pipeline.</strong> It creates a data source, indexer, skillset, chunk index and graph index. We do not manually insert every relationship.</li>
+<li><strong>Managed ingestion reads and processes the files.</strong> It produces chunks and embeddings, and uses the extraction model to identify entity relationships guided by the ontology.</li>
+<li><strong>Wait for synchronization and inspect failures.</strong> A successful creation response is not proof that extraction has finished.</li>
+<li><strong>Validate real relationships and evidence.</strong> A direct GQL query verifies the Seattle path. Then a knowledge base makes the same graph available through natural-language retrieval.</li>
+</ol>
+<div class="callout"><strong>The answer to "Which API creates the graph?"</strong><br><code>PUT https://{{search-service}}.search.windows.net/knowledgesources('{{knowledge-source-name}}')?api-version=2026-11-01-preview</code><p>The important body property is <code>azureBlobParameters.graphExtraction</code>. The graph index is generated and owned by the source. Our flow does not call a separate <code>/graphs/create</code> endpoint.</p></div>
+<p>Read the source back and use <code>azureBlobParameters.createdResources.graphIndex</code>. The generated name might not appear in the initial response; do not guess it. Our returned name is <code>employees-ks-graph-index</code>.</p>
+<h3 id="extraction-detail">What happens to each document inside ingestion?</h3>
+<div class="table-wrap"><table><caption>From indexed text to relationships: responsibilities and outputs</caption><thead><tr><th>Stage</th><th>What happens</th><th>Concrete output in our POC</th></tr></thead><tbody>
+<tr><td>1. Read and extract text</td><td>The generated Blob data source/indexer reads the selected source container under Search's identity. Our text-only pipeline uses <code>contentExtractionMode: minimal</code> and disables image verbalization.</td><td>The text from <code>roster.txt</code> and <code>avery.txt</code>; no OCR or image-description demo is involved.</td></tr>
+<tr><td>2. Split and enrich</td><td>The managed skillset prepares text chunks and embeddings. The embedding model represents chunk meaning as vectors for similarity search; it does not decide the graph's edge types.</td><td>Chunk records with <code>uid</code>, <code>snippet</code>, parent ID, Blob URL and vector fields in <code>employees-ks-index</code>.</td></tr>
+<tr><td>3. Extract against the ontology</td><td>The configured ingestion chat model interprets the text using the supplied entity and relationship definitions. Different wording can map to the same relationship.</td><td>"Avery Chen is employed by Contoso Robotics" supports <code>(Avery Chen, worksFor, Contoso Robotics)</code>; "located in Seattle" supports <code>locatedIn</code>.</td></tr>
+<tr><td>4. Identify entities and assertions</td><td>The managed pipeline assigns/resolves entity identifiers and writes relationship assertions with provenance. Names are display labels, not reliable unique keys.</td><td>The verified Avery mentions use the same returned entity ID. Our IDs begin <code>ungrounded:v2:</code>; no separate canonical grounding index was configured.</td></tr>
+<tr><td>5. Store the generated assets</td><td>The source owns the chunk index and graph index. Multiple document assertions can support the same subject/predicate/object connection.</td><td>Our bounded read returned six entity IDs, four logical directed relationships and six supporting assertion entries across the two documents.</td></tr>
+<tr><td>6. Traverse and hydrate</td><td>At query time, GQL follows the stored connections. Hydration joins supporting chunk identifiers to text evidence rather than asking the model to invent a citation.</td><td>Per-row <code>edgeId</code>, <code>chunkId</code>, <code>parentId</code>; snippets and source URLs from the chunk index.</td></tr>
+</tbody></table></div>
+<p><strong>A relationship is not an embedding similarity score.</strong> The graph records a named connection such as <code>worksFor</code>. Vectors help retrieve similar content; GQL follows explicit subject/predicate/object connections. A citation still needs inspection because model extraction and entity matching can be wrong or incomplete.</p>
+<p><strong>Already indexed does not automatically mean graph-enabled.</strong> A normal text/vector index alone does not contain this managed graph. In this POC, the graph-enabled source processes the original Blob content and produces both index types. We did not open an arbitrary existing vector index and turn its numbers into relationships.</p>
+<div class="presenter"><strong>Explain it with this example:</strong> roster.txt supplies four relationship statements. avery.txt supports the same two Seattle connections again. The viewer groups those into four arrows, but keeps the six returned source assertions for inspection. Therefore four arrows do not mean only four evidence records.</div>
+</section>
+
+<section id="existing-source"><span class="tag">Important lifecycle distinction</span><h2>Can we create a graph on an existing knowledge source?</h2>
+<p><strong>The correct answer depends on what already exists.</strong> Reusing existing documents, attaching an ontology to a prepared graph source, changing a graph ontology and converting an ordinary knowledge base are different operations. Do not promise that every existing source can simply be switched to graph mode.</p>
+<div class="table-wrap"><table><caption>Existing-object decision table for this preview workflow</caption><thead><tr><th>What already exists?</th><th>What can we do?</th><th>Condition / impact</th></tr></thead><tbody>
+<tr><td>Existing Blob documents/container</td><td><strong>Yes, reuse the documents.</strong> Create a new graph-enabled Blob knowledge source pointing at the approved container or folder.</td><td>The original content need not be reuploaded. Search still processes it to create the new source-owned graph/chunk assets; ingestion and model usage apply.</td></tr>
+<tr><td>A graph-enabled source created with cache but no ontology yet</td><td><strong>Yes, attach the ontology later.</strong> The plugin calls this the deferred-ontology workflow.</td><td>Graph extraction and a reprocessing-enabled cache must have been configured at source creation. Before attachment there are chunks/vectors, not a populated ontology-driven graph. Attaching the ontology triggers extraction using reusable cached enrichment.</td></tr>
+<tr><td>An existing graph-enabled source with an attached ontology and reprocessing-enabled cache</td><td><strong>Supported ontology updates use the existing source.</strong> Our C# helper prepares an ETag-guarded ontology update.</td><td>Preserve other settings, wait for a new synchronization, then verify changed relationships. We configured the prerequisite cache but have not performed an ontology-change replay in this POC.</td></tr>
+<tr><td>A graph-enabled source created without cache</td><td>Its initial graph can work, but <strong>later ontology changes are not supported</strong> in this managed workflow.</td><td>The required cache cannot be retrofitted later. If an ontology change is required, plan a separately approved new source and validation rather than modifying the working source blindly.</td></tr>
+<tr><td>An ordinary non-graph source or arbitrary existing text/vector index</td><td><strong>Do not assume an in-place graph conversion.</strong> The documented graph path creates a graph-enabled Blob source; the prepared deferred-source case above is a specific supported case.</td><td>The referenced documentation does not establish a general upgrade path for every existing non-graph source. We have not tested one. Our recommended POC path is a separate graph-enabled source over the original approved Blob content; it is not a blanket claim that every possible in-place conversion is forbidden.</td></tr>
+<tr><td>An ordinary existing knowledge base</td><td><strong>No: entity-graph retrieval requires a new knowledge base</strong> in this release.</td><td>This is an explicit product limitation. Reusing an existing model deployment is allowed, but configure it explicitly on the new graph-capable KB. A source is not a KB.</td></tr>
+<tr><td>Our already-working source <code>employees-ks</code></td><td><strong>Reuse it for reads.</strong> Query its generated graph directly, or through the active graph-capable KB.</td><td>This is exactly what our current launchers do. Adding the viewer did not recreate, convert or update the source.</td></tr>
+</tbody></table></div>
+<p><strong>An ontology is not always required on day one.</strong> If you are still designing it, the supported plugin pattern creates a graph-prepared source with cache and attaches the ontology later. Our POC already had a final, small ontology, so we supplied it at creation and graph extraction started immediately.</p>
+<p class="small">Product limits: <a href="https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-entity-graph#limitations">new-KB requirement</a> and <a href="https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-entity-graph#create-the-graph-enabled-knowledge-source">creation-time cache/ontology constraints</a>. Deferred attachment is described by the installed Foundry IQ skills plugin. Its CLI support can be narrower than the underlying REST capability; do not mix the two contracts.</p>
+</section>
+
+<section id="query"><h2>6. How a question is answered</h2>
+<ol>
+<li><strong>The C# application authenticates as the presenter.</strong> Azure CLI supplies an Entra token in memory for Azure AI Search.</li>
+<li><strong>The application calls the knowledge base.</strong> It sends the question to <code>employees-clean-kb/retrieve</code>, requests activity, source references and hydrated evidence, and sets a 60-second retrieval runtime limit.</li>
+<li><strong>Search uses its managed identity to call the query model.</strong> Our model is <code>gpt-6-luna</code> in deployment <code>chat-responses</code>, using native Responses.</li>
+<li><strong>The managed retrieval runtime plans a graph search and generates GQL.</strong> Our retrieval instruction requests <code>graph_search</code> for relationship questions. The client does not generate or execute model tool calls itself.</li>
+<li><strong>Search executes the traversal.</strong> It matches people to their employers and those employers to Seattle.</li>
+<li><strong>Search returns graph rows and provenance.</strong> Hydration returns supporting document chunks with identifiers, snippets and Blob URLs.</li>
+<li><strong>The launcher displays the real response.</strong> It prints rows, source document URLs and native-generated GQL, and saves the full result locally.</li>
+</ol>
+<h3>One actual generated query from our successful check</h3>
+<pre><code>MATCH (p:`Person`)-[:`worksFor`]-&gt;(o:`Organization`)-[:`locatedIn`]-&gt;(c:`Place`)
+WHERE LOWER(c.name) = 'seattle'
+RETURN DISTINCT p.name AS person_name,
+                o.name AS organization_name,
+                c.name AS organization_city</code></pre>
+<p><code>MATCH</code> describes the two-hop pattern. <code>WHERE</code> filters the employer's city. <code>RETURN</code> selects the fields we want to display. The model may generate an equivalent query or different column aliases on another call.</p>
+<div class="callout good"><strong>Our output mode is <code>extractiveData</code>.</strong> We display retrieved graph evidence, not a separately synthesized conversational answer. The query model is still used for planning and graph query generation. Direct GQL is a second mode: your application supplies the traversal and does not need a query-planning model call.</div>
+</section>
+
+<section id="apis"><h2>7. The exact APIs to know</h2>
+<p>These are <strong>Azure AI Search data-plane APIs</strong>, not Azure Resource Manager resource-provisioning APIs and not Microsoft Graph. They assume Search, Storage, models, identity/RBAC and networking already exist.</p>
+<div class="table-wrap"><table><caption>API sequence for this demo</caption><thead><tr><th>Step</th><th>Method and path</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>1</td><td><code>PUT /knowledgesources('NAME')</code></td><td>Create the graph-enabled source and start managed ingestion.</td></tr>
+<tr><td>2</td><td><code>GET /knowledgesources('NAME')</code></td><td>Discover generated resource names, including the graph index.</td></tr>
+<tr><td>3</td><td><code>GET /knowledgesources('NAME')/status</code></td><td>Check extraction/synchronization progress.</td></tr>
+<tr><td>4</td><td><code>PUT /knowledgebases('NAME')</code></td><td>Create a knowledge base linked to the graph source and query model.</td></tr>
+<tr><td>5</td><td><code>POST /knowledgebases('NAME')/retrieve</code></td><td>Ask a natural-language relationship question.</td></tr>
+<tr><td>Optional</td><td><code>POST /indexes('GRAPH_INDEX')/docs/search.graph</code></td><td>Execute your own GQL directly.</td></tr>
+</tbody></table></div>
+<p>All requests below use <code>api-version=2026-11-01-preview</code> and these common headers:</p>
+<pre><code>Authorization: Bearer {{search-access-token}}
+Content-Type: application/json</code></pre>
+<p>For source/KB <code>PUT</code> requests, our client also sends <code>Prefer: return=representation</code>. Create-only calls use <code>If-None-Match: *</code>; an approved update uses the current <code>If-Match</code> ETag instead. The same HTTP verb does not make every property safely updatable.</p>
+<p class="small">Placeholders are not credentials. The app obtains tokens privately; do not save real tokens in this HTML. Creation examples are reference templates for a separately approved fresh setup, not instructions to recreate the already-working demo assets. The app uses <code>If-None-Match: *</code> on creation and refuses to overwrite existing objects.</p>
+
+<h3>7.1 Create the graph-enabled knowledge source</h3>
+<pre><code>PUT https://{{search-service}}.search.windows.net/knowledgesources('{{knowledge-source-name}}')?api-version=2026-11-01-preview
+If-None-Match: *</code></pre>
+<p>In the request below, <code>{{ontology-json-as-escaped-string}}</code> must be replaced with the <strong>serialized contents</strong> of <code>data\ontology.json</code>. It is a JSON string containing a JSON-LD document, not a file path or XML. Our C# code performs the serialization.</p>
+<details><summary>Full source request structure</summary>
+<pre data-format="json" id="source-json">{
+  "name": "{{knowledge-source-name}}",
+  "kind": "azureBlob",
+  "description": "Fictional employees, employers, and employer locations.",
+  "resultsProcessing": "none",
+  "azureBlobParameters": {
+    "connectionString": "ResourceId={{storage-resource-id}}",
+    "containerName": "employee-documents",
+    "ingestionParameters": {
+      "contentExtractionMode": "minimal",
+      "disableImageVerbalization": true,
+      "chatCompletionModel": {
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "https://{{model-account}}.openai.azure.com",
+          "deploymentId": "chat",
+          "modelName": "gpt-5.6-luna"
+        }
+      },
+      "embeddingModel": {
+        "kind": "azureOpenAI",
+        "azureOpenAIParameters": {
+          "resourceUri": "https://{{model-account}}.openai.azure.com",
+          "deploymentId": "embedding",
+          "modelName": "text-embedding-3-small"
+        }
+      },
+      "cache": {
+        "storageConnectionString": "ResourceId={{storage-resource-id}}",
+        "enableReprocessing": true
+      }
+    },
+    "graphExtraction": {
+      "graphName": "employees",
+      "pageDegreeOfParallelism": 2,
+      "ontology": {
+        "kind": "inline",
+        "value": "{{ontology-json-as-escaped-string}}"
+      }
+    }
+  }
+}</pre></details>
+<p><code>{{storage-resource-id}}</code> is the full ARM ID, without the <code>ResourceId=</code> prefix:</p>
+<pre><code>/subscriptions/{{subscription-id}}/resourceGroups/GraphDemo/providers/Microsoft.Storage/storageAccounts/{{storage-account}}</code></pre>
+<p><code>ResourceId=...</code> selects managed-identity-based Storage access; it does not contain a Storage key. Both source and cache point at the same account. <code>contentExtractionMode: minimal</code> is the ingestion mode; it is different from the knowledge base's <code>retrievalReasoningEffort: low</code>.</p>
+<div class="table-wrap"><table><caption>The source properties that matter, and why</caption><thead><tr><th>Property</th><th>Technical responsibility</th></tr></thead><tbody>
+<tr><td><code>kind: azureBlob</code> + container</td><td>Chooses the document ingestion route and data boundary. It is not a link to another knowledge source.</td></tr>
+<tr><td><code>ingestionParameters.chatCompletionModel</code></td><td>Selects the extraction model. It does not configure the separate natural-language query model.</td></tr>
+<tr><td><code>ingestionParameters.embeddingModel</code></td><td>Selects the model that produces chunk vectors. These vectors do not replace the relationship index.</td></tr>
+<tr><td><code>ingestionParameters.cache</code></td><td>Configures reusable enrichment storage at creation. <code>enableReprocessing: true</code> enables the required replay behavior for supported ontology changes.</td></tr>
+<tr><td><code>graphExtraction.graphName</code></td><td>Sets the graph's logical name, <code>employees</code>. This is not the generated index name.</td></tr>
+<tr><td><code>graphExtraction.ontology</code></td><td>Defines extraction vocabulary. The outer property is an object; its <code>value</code> is the JSON-LD serialized into a string.</td></tr>
+<tr><td><code>pageDegreeOfParallelism: 2</code></td><td>Sets the configured page-level graph extraction parallelism. It is not the number of graph hops, entities or model deployments.</td></tr>
+<tr><td><code>createdResources</code> on GET</td><td>Read-only generated names. Do not submit them as new source settings or infer them from naming conventions.</td></tr>
+</tbody></table></div>
+<details><summary>Full ontology used by this demo</summary><pre data-format="json" id="ontology-json">{
+  "@context": {
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "ex": "https://schema.search.azure.com/entities#"
+  },
+  "@graph": [
+    { "@id": "ex:Person", "@type": "owl:Class", "rdfs:comment": "A person." },
+    { "@id": "ex:Organization", "@type": "owl:Class", "rdfs:comment": "An organization." },
+    { "@id": "ex:Place", "@type": "owl:Class", "rdfs:comment": "A geographic place." },
+    {
+      "@id": "ex:worksFor", "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "ex:Person" },
+      "rdfs:range": { "@id": "ex:Organization" },
+      "rdfs:comment": "A person's employer."
+    },
+    {
+      "@id": "ex:locatedIn", "@type": "owl:ObjectProperty",
+      "rdfs:domain": { "@id": "ex:Organization" },
+      "rdfs:range": { "@id": "ex:Place" },
+      "rdfs:comment": "The city where an organization is located."
+    }
+  ]
+}</pre></details>
+<p>In C#, the two key steps are <code>JsonSerializer.Serialize(ontologyDocument.RootElement)</code> to create the ontology string, and assigning it to <code>graphExtraction.ontology.value</code>. Our implementation is in <code>Requests.cs</code>.</p>
+
+<h3>7.2 Discover the generated graph and wait for completion</h3>
+<pre><code>GET https://{{search-service}}.search.windows.net/knowledgesources('{{knowledge-source-name}}')?api-version=2026-11-01-preview
+
+GET https://{{search-service}}.search.windows.net/knowledgesources('{{knowledge-source-name}}')/status?api-version=2026-11-01-preview</code></pre>
+<p>Look for all three: <code>lastSynchronizationState.endTime</code> is present, <code>currentSynchronizationState</code> is empty, and <code>lastSynchronizationState.itemsUpdatesFailed</code> is zero. Inspect synchronization/indexer errors and warnings too. <code>synchronizationStatus: active</code> alone does not mean extraction is finished.</p>
+
+<h3>7.3 Create the query knowledge base</h3>
+<pre><code>PUT https://{{search-service}}.search.windows.net/knowledgebases('{{knowledge-base-name}}')?api-version=2026-11-01-preview
+If-None-Match: *</code></pre>
+<details><summary>Knowledge base body: our native Responses query model</summary><pre data-format="json" id="kb-json">{
+  "name": "{{knowledge-base-name}}",
+  "knowledgeSources": [{ "name": "{{knowledge-source-name}}" }],
+  "models": [
+    {
+      "kind": "azureOpenAI",
+      "azureOpenAIParameters": {
+        "resourceUri": "https://{{model-account}}.openai.azure.com",
+        "deploymentId": "chat-responses",
+        "modelName": "gpt-6-luna"
+      }
+    }
+  ],
+  "retrievalReasoningEffort": { "kind": "low" },
+  "outputMode": "extractiveData",
+  "retrievalInstructions": "Use graph_search for entity relationship questions. Answer the relationship question by traversing the graph, rather than using ordinary text search."
+}</pre></details>
+<p><strong>Deployment ID and model name are different:</strong> <code>chat-responses</code> is our deployment name; <code>gpt-6-luna</code> is its supported model profile. Search uses the native <code>/openai/v1/responses</code> model route internally. Your application still calls the Search <code>/retrieve</code> API, not the model endpoint.</p>
+
+<h3>7.4 Ask the natural-language question</h3>
+<pre><code>POST https://{{search-service}}.search.windows.net/knowledgebases('{{knowledge-base-name}}')/retrieve?api-version=2026-11-01-preview</code></pre>
+<details><summary>Full retrieval body used by our C# application</summary><pre data-format="json" id="retrieve-json">{
+  "messages": [
+    {
+      "role": "user",
+      "content": [{ "type": "text", "text": "Which people work for organizations located in Seattle? Return their names, organization names, and city names." }]
+    }
+  ],
+  "includeActivity": true,
+  "outputMode": "extractiveData",
+  "maxRuntimeInSeconds": 60,
+  "knowledgeSourceParams": [
+    {
+      "kind": "azureBlob",
+      "knowledgeSourceName": "{{knowledge-source-name}}",
+      "includeReferences": true,
+      "includeReferenceSourceData": true,
+      "failOnError": true,
+      "graphParameters": {
+        "includeQuery": true,
+        "provenance": {
+          "kind": "hydrate",
+          "hydrateDocuments": { "select": "uid,snippet,snippet_parent_id,blob_url", "top": 10 }
+        }
+      }
+    }
+  ]
+}</pre></details>
+<div class="table-wrap"><table><caption>How to read the response</caption><thead><tr><th>Part</th><th>What to inspect</th></tr></thead><tbody>
+<tr><td><code>response</code></td><td>Extractive evidence output; not necessarily a polished prose answer.</td></tr>
+<tr><td><code>activity</code></td><td>Native planning and <code>graphSearch</code> activity. Check <code>graphSearchArguments.gql</code> and successful outcome, not just HTTP 200.</td></tr>
+<tr><td><code>references</code></td><td>Graph result rows and hydrated supporting chunks. Use returned metadata to associate graph references with activities.</td></tr>
+<tr><td><code>sourceData</code></td><td>Graph rows or chunk data, including <code>uid</code>, <code>snippet</code>, <code>snippet_parent_id</code> and <code>blob_url</code> where returned.</td></tr>
+</tbody></table></div>
+<p><code>includeQuery</code> returns the generated GQL for inspection; it does not ask the client to execute it. Hydration <code>top: 10</code> limits source documents, not the graph result row count.</p>
+
+<h3>7.5 Optional: run a supplied GQL query directly</h3>
+<pre><code>POST https://{{search-service}}.search.windows.net/indexes('{{graph-index-name}}')/docs/search.graph?api-version=2026-11-01-preview</code></pre>
+<details><summary>Direct GQL request with hydrated source evidence</summary><pre data-format="json" id="direct-json">{
+  "gql": "MATCH (person:Person)-[job]-&gt;(org:Organization)-[location]-&gt;(city:Place) WHERE job.predicate = 'worksFor' AND location.predicate = 'locatedIn' AND city.name = 'Seattle' RETURN person.name AS person, org.name AS organization, city.name AS city LIMIT 10",
+  "includeStatistics": true,
+  "includeDiagnostics": true,
+  "provenance": {
+    "kind": "hydrate",
+    "maxEvidencePerRow": 10,
+    "hydrateDocuments": { "select": "uid,snippet,snippet_parent_id,blob_url" }
+  }
+}</pre></details>
+<p>Direct GQL uses the generated <strong>graph</strong> index, not the chunk index. The response includes per-row <code>@search.graphProvenance</code> and a shared <code>@search.graphProvenanceDocuments</code> map. Match evidence <code>chunkId</code> values to the map keys. Unlike knowledge-base hydration, direct hydration does not accept <code>top</code>.</p>
+</section>
+
+<section id="models"><h2>8. Three deployments, three jobs</h2>
+<div class="table-wrap"><table><caption>Models currently used by our deployment</caption><thead><tr><th>Deployment</th><th>Model / version</th><th>Job</th><th>When it runs</th></tr></thead><tbody>
+<tr><td><code>chat</code></td><td><code>gpt-5.6-luna</code><br><code>2026-07-09</code></td><td>Ingestion and graph extraction.</td><td>During indexing/reprocessing when the pipeline requires extraction.</td></tr>
+<tr><td><code>embedding</code></td><td><code>text-embedding-3-small</code><br><code>1</code></td><td>Produces chunk vectors; also backs the configured text vectorizer.</td><td>Ingestion and vector-query workloads, not the GQL traversal itself.</td></tr>
+<tr><td><code>chat-responses</code></td><td><code>gpt-6-luna</code><br><code>2026-09-22</code></td><td>Native retrieval planning and graph query generation through Responses.</td><td>Natural-language knowledge-base requests.</td></tr>
+</tbody></table></div>
+<p>The graph and extraction model do not change just because the query model is configured separately. All three deployments remain needed for the demo's supported lifecycle.</p>
+<div class="callout"><strong>Query capacity:</strong> <code>chat-responses</code> has GlobalStandard capacity 100, with verified limits of <strong>100,000 tokens/minute and 100 requests/minute</strong>. This is throughput quota, <strong>not a spending cap</strong> and not a universal minimum for all graph workloads.</div>
+<p>A short user question can still require substantial model context: ontology/schema, tool instructions, intermediate results and multiple internal steps. One application <code>/retrieve</code> request can make multiple upstream model calls. The C# app does not automatically retry, but the managed retrieval runtime can make/retry upstream calls.</p>
+</section>
+
+<section id="prerequisites"><h2>9. Prerequisites before creating a similar demo</h2>
+<div class="table-wrap"><table><caption>What must already be in place</caption><thead><tr><th>Requirement</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Feature, API and region support</td><td>A graph-capable Azure AI Search service supporting <code>2026-11-01-preview</code>. Verify the target region/tier and dependencies; our existing Serverless deployment in West US 3 is verified, not a guarantee of availability in every subscription.</td></tr>
+<tr><td>Source Storage</td><td>A Blob container with supported text content. Our source is a GPv2 Storage account, not ADLS Gen2.</td></tr>
+<tr><td>Deletion detection</td><td>Enable native Blob soft delete <strong>before first indexing</strong>; Blob versioning must be disabled. Our retention is seven days. Detection still depends on indexing, not immediate synchronization.</td></tr>
+<tr><td>Cache, if ontology updates are needed</td><td>Configure a reprocessing-enabled ingestion cache at source creation. Our cache uses Blob and Table endpoints in the same GPv2 account, separate from the source container. It cannot simply be added later to this workflow.</td></tr>
+<tr><td>Models and quota</td><td>Supported extraction chat model, embedding model, and a query-model binding for natural-language graph retrieval. Ensure model versions, regional capacity, TPM and RPM are suitable.</td></tr>
+<tr><td>Search managed identity</td><td>Enabled on Search and authorized for source/cache access and model invocation. Our deployment uses the system-assigned identity.</td></tr>
+<tr><td>Operator permissions</td><td>Rights to upload source files, manage source/KB definitions when creating them, and query Search. Definition management commonly uses Search Service Contributor; source/query operations also need the appropriate Search data role. Our operator uses inherited management access plus Search Index Data Contributor and container-scoped Blob Data Contributor.</td></tr>
+<tr><td>Network connectivity</td><td>Presenter to Search; setup operator to Storage for upload; Search runtime to source/cache and models. Firewall, NSP, routing and DNS must allow the actual execution path. Authentication alone does not open a blocked network.</td></tr>
+<tr><td>Local runtime for our application</td><td>.NET 10 SDK to build, Windows PowerShell 5.1 or PowerShell 7 for the launchers, and Azure CLI signed into the intended tenant/subscription. The SDK includes the .NET and ASP.NET Core runtimes required by our viewer-enabled application; runtime-only installations need both .NET 10 and ASP.NET Core 10. Our app has no NuGet package dependencies and does not sign in or change the global selected subscription.</td></tr>
+<tr><td>Approved deployment and costs</td><td>Resources, roles, networking and model use must be approved for the environment. The C# application itself does not provision infrastructure or grant permissions.</td></tr>
+</tbody></table></div>
+<p><strong>Preview constraints relevant here:</strong> the entity graph workflow does not support ADLS Gen2, ACL ingestion or sensitivity-label ingestion, even though ordinary Blob knowledge sources have broader options. Graph retrieval needs a newly created graph-capable knowledge base. The graph feature is API-only in this release; the plugin Playground and our custom viewer are presentation layers over those capabilities.</p>
+<h3 id="blob-checklist">Blob Storage checklist: what and why</h3>
+<div class="table-wrap"><table><caption>Storage requirements specific to this POC and workflow</caption><thead><tr><th>Check</th><th>Why it matters</th><th>Our setting</th></tr></thead><tbody>
+<tr><td>Supported Blob source, not ADLS Gen2</td><td>The entity-graph workflow has narrower source support than the general Blob indexer. A supported general connector does not imply supported graph extraction.</td><td>Ordinary Blob container <code>employee-documents</code>, with fictional text files.</td></tr>
+<tr><td>General-purpose v2 cache account</td><td>Enrichment caching requires GPv2 Storage with both Blob and Table services; a Blob-only storage design does not provide the required Table cache store.</td><td>One shared GPv2 account, <code>gdsrc1fa00cf9</code>, for source documents and cache.</td></tr>
+<tr><td>Native soft delete for <em>blobs</em>, before first indexing</td><td>The generated ingestion flow needs deletion detection. The indexer must observe a deleted blob while it is still soft-deleted; otherwise stale derived content can remain. Container soft delete alone is not the same setting.</td><td>Blob soft delete was enabled before ingestion, with seven-day retention. Indexer schedule is daily (<code>P1D</code>).</td></tr>
+<tr><td>Blob versioning disabled</td><td>The documented native Blob soft-delete detection policy does not support Blob versioning. Soft-delete retention should exceed the normal indexer interval, including an allowance for failures.</td><td>Versioning disabled. Seven days is this demo's setting, not a universal required value.</td></tr>
+<tr><td>Separate source content from cache objects</td><td>The generated cache container/Table are internal enrichment artifacts, not customer documents. They must not be ingested as part of the source corpus or edited manually.</td><td>Only <code>employee-documents</code> is the source. Cache objects are generated separately in the same account.</td></tr>
+<tr><td>Search managed identity has data rights</td><td>Reading the source requires Blob data access; writing the shared cache requires Blob and Table data-write permissions. Azure resource Reader/Contributor alone is not Blob/Table data access.</td><td>Search MI has account-scoped Storage Blob Data Contributor and Storage Table Data Contributor. The operator's upload grant is container-scoped.</td></tr>
+<tr><td>Network path to source and cache</td><td>RBAC does not bypass firewalls or NSP. Both Blob and Table endpoints used by the configured pipeline must be reachable through the permitted route.</td><td>Storage is <code>SecuredByPerimeter</code> with the approved Enforced NSP rules; there is no private endpoint in this POC.</td></tr>
+<tr><td>Keys are not required</td><td><code>ResourceId=...</code> uses managed identity rather than embedding a shared Storage key in the source/cache definition.</td><td>Shared keys and anonymous Blob access are disabled. Direct citation links do not grant access.</td></tr>
+</tbody></table></div>
+<div class="callout note"><strong>This page is not a one-click redeployment package.</strong> The existing infrastructure templates record initial/intermediate stages and do not recreate every final setting, including the working query-model deployment/topology. Do not rerun deployment scripts during the presentation.</div>
+</section>
+
+<section id="security"><h2>10. Who authenticates, who is authorized, and what the network allows</h2>
+<p><strong>Authentication</strong> answers "Who are you?" <strong>Authorization</strong> answers "What may you do?" <strong>Network access</strong> answers "Can this request reach the service?" All three must work.</p>
+<div class="table-wrap"><table><caption>The actual identity flows in our demo</caption><thead><tr><th>Caller &rarr; target</th><th>Authentication</th><th>Authorization used</th><th>Network path</th></tr></thead><tbody>
+<tr><td>Presenter / C# app &rarr; Search</td><td>Presenter's Entra token from Azure CLI. Search token audience: <code>https://search.azure.com</code>.</td><td>Search data/query role plus definition-management rights for setup operations.</td><td>Public HTTPS Search endpoint; no client IP restrictions; local/key auth disabled.</td></tr>
+<tr><td>Search &rarr; model account</td><td>Search system-assigned managed identity.</td><td><strong>Cognitive Services OpenAI User</strong> on the parent model account matching <code>resourceUri</code>, not on the Foundry project or deployment.</td><td>Public HTTPS model endpoint; default network ACL Allow; local/key auth disabled.</td></tr>
+<tr><td>Search &rarr; source/cache Storage</td><td>Search system-assigned managed identity.</td><td>Account-scoped <strong>Storage Blob Data Contributor</strong> and <strong>Storage Table Data Contributor</strong> in this shared source/cache design.</td><td>Storage <code>SecuredByPerimeter</code>; original NSP Enforced. Its subscription-managed-identity network rule admits matching identities; RBAC still controls data access.</td></tr>
+<tr><td>Operator &rarr; source Blob upload</td><td>Operator's Entra token; Storage audience: <code>https://storage.azure.com/</code>.</td><td><strong>Storage Blob Data Contributor</strong> on the source container.</td><td>Must also satisfy the applicable Storage NSP rule.</td></tr>
+</tbody></table></div>
+<p>The Storage network identity rule is subscription-wide at the network layer, <strong>not an allowlist of only the Search identity</strong>. It does not itself grant any Blob or Table permission. Storage shared keys and anonymous Blob access are disabled.</p>
+<div class="grid"><div class="card"><h3>Current, implemented</h3><p>Entra-only Search/model access; Search managed identity; scoped data/model RBAC; one Storage account; Enforced NSP for Storage and Logs. Logs has its own restricted client-IP profile.</p></div><div class="card"><h3>Not implemented</h3><p>No private-only/VNet path, no Foundry Agent, no APIM gateway, no document-specific graph security trimming, and no comprehensive centralized model-token audit/chargeback.</p></div></div>
+<p>If a customer requires private-only access, design and validate that separately: client private endpoints, Search outbound connectivity to each dependency, supported tier/runtime routes, approvals and private DNS. Do not assume Serverless supports every private-network pattern.</p>
+<div class="callout note"><strong>Source permissions are not automatically graph permissions.</strong> This demo uses fictional documents with one intended reader group. Do not treat source ACLs or sensitivity labels as automatically enforced on derived graph facts or hydrated evidence. A source URL is a citation, not a permission grant; opening it directly still requires Storage authorization and network access.</div>
+</section>
+
+<section id="plugin-blocker"><span class="tag">Local tool limitation, not an Azure failure</span><h2>Why the official Foundry IQ skills plugin UI cannot run here</h2>
+<p>Microsoft's entity-graph documentation recommends the <strong>Foundry IQ skills plugin</strong>. Its <strong>Graph Playground</strong> is a local, read-only browser UI supplied by the plugin. It is not the generic model chat playground in the Foundry portal, and it is not the Azure Search ingestion skillset that extracts our graph.</p>
+<h3>The exact failure observed on this machine</h3>
+<pre><code>No dependency lock is supplied for win32-aarch64. Obtain a supported platform build; do not substitute dependency versions.</code></pre>
+<div class="table-wrap"><table><caption>What this error does and does not mean</caption><thead><tr><th>Fact</th><th>Technical meaning</th></tr></thead><tbody>
+<tr><td>The machine is Windows ARM64</td><td>The installed bootstrap identifies the platform as <code>win32-aarch64</code>. Its packaged runtime does not contain a matching dependency lock.</td></tr>
+<tr><td>A dependency lock is missing</td><td>The plugin expects a platform-specific, pinned dependency set with integrity checks. It stops before launching the UI rather than installing arbitrary substitute package versions.</td></tr>
+<tr><td>Trying a discovered x64 Python did not solve it</td><td>The bootstrap still reported the unsupported target. Changing the selected Python executable alone did not establish a supported host/runtime combination.</td></tr>
+<tr><td>The cloud graph still works</td><td>The independent C#/REST application and direct GQL already succeeded. This error is not proof of missing Azure graph support, a model failure, bad RBAC or a blocked Search endpoint.</td></tr>
+<tr><td>Supported plugin-host options</td><td>The installed plugin guide lists Windows x64, Linux x64/ARM64 and macOS Apple Silicon. Use a supported host/build if the official UI is required, with its normal authentication/connect/publish process. Do not bypass the lock check.</td></tr>
+</tbody></table></div>
+<p><strong>Our choice:</strong> keep the working Azure graph unchanged and use a separate C#/Cytoscape.js read-only viewer. That meets this POC's presentation need without repairing or replacing the plugin. It does not claim to implement all plugin management or Playground features.</p>
+</section>
+
+<section id="present"><h2>11. Presenter actions: the live part of the 30-minute demo</h2>
+<p>The <a href="#demo-roadmap">opening route</a> covers the first 18 minutes: concepts, documents, architecture, APIs, source lifecycle and caching. The actions below fill minutes 18-30 with visible evidence. Run no creation, ontology update or reset command during this presentation.</p>
+<h3 id="graph-viewer"><span class="step">18-24 minutes.</span> Show the existing graph with Cytoscape.js</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+.\Show-Graph.ps1</code></pre>
+<p>After the ready message, open <a href="http://127.0.0.1:5087/">http://127.0.0.1:5087/</a>. Keep the terminal open; press <strong>Ctrl+C</strong> to stop. If needed, build first with <code>dotnet build -c Release</code>. Use <code>.\Show-Graph.ps1 -Port 5088</code> if the default port is busy, then open that port instead.</p>
+<p>This is our separate, local <strong>Cytoscape.js viewer</strong>, not the official plugin Graph Playground and not a Neo4j database. It reads the existing Azure AI Search graph using <code>POST /indexes('{graphIndex}')/docs/search.graph?api-version=2026-11-01-preview</code>. The backend discovers the graph index and supported relationships from the configured knowledge source, then executes ontology-constrained GQL with hydrated evidence. It does not create, copy into another database, or change the graph.</p>
+<div class="flow">Show-Graph.ps1 &rarr; local C# service<br>GET knowledge source &rarr; actual graph index + ontology<br>POST search.graph &rarr; actual IDs, relationships + hydrated evidence<br>C# normalizes the response &rarr; local browser draws it with Cytoscape.js</div>
+<h4>What exactly is Cytoscape.js?</h4>
+<p>A JavaScript graph-visualization library. It draws nodes, arrows, labels and layouts, and handles zoom, dragging and selection. <strong>It does not read our Blob documents, extract facts, call our models or store the Azure graph.</strong> The graph exists before the browser opens. Our C# code supplies the returned graph data to the library.</p>
+<div class="callout good"><strong>What to show:</strong> the verified read returned six entities, four directed relationships and two source documents. Choose <strong>Seattle</strong> under <strong>Focus on a place</strong> to follow Avery Chen &rarr; Contoso Robotics &rarr; Seattle; choose Austin for Jordan Davis &rarr; Fabrikam Analytics &rarr; Austin. Click a node or arrow to inspect actual IDs and source snippets. Multiple source assertions are grouped into one logical arrow, with each assertion still available in the inspector.</div>
+<p><strong>No model calls or Azure writes are made by this viewer.</strong> Startup and the explicit <strong>Refresh from Search</strong> button read Search; normal Search usage applies. Filtering, zooming and page reloads use the current server snapshot. Refresh rereads the indexed graph, not the original documents, and does not run ingestion. The timestamp shows when that snapshot was fetched. A failed refresh visibly marks the retained older snapshot.</p>
+<p>The view is bounded to 500 displayed rows per ontology relationship, with an extra row queried to detect overflow, and at most 10 evidence assertions per returned row. Warnings and evidence bounds are shown. Isolated entities and literal attributes are not queried; this is not an unbounded graph export. Confidence values are shown exactly as returned, including zero, rather than presented as invented accuracy percentages.</p>
+<p>The service listens only on <code>127.0.0.1</code>. Azure CLI Entra tokens remain in the C# backend. The browser uses a locally bundled library: no CDN, graph upload, browser Azure token or new cloud resource. Source URLs still require the appropriate Storage authorization/network access. The original <code>Show-Demo.ps1</code>, knowledge base and model deployments remain unchanged. The .NET 10 SDK includes the required ASP.NET Core runtime; Node/npm is not needed to run the packaged viewer.</p>
+<div class="table-wrap"><table><caption>Are we changing the existing graph? No.</caption><thead><tr><th>Viewer action</th><th>What changes locally?</th><th>What changes in Azure?</th></tr></thead><tbody>
+<tr><td>Start the viewer</td><td>An in-memory snapshot is built from direct Search reads.</td><td>Nothing is written. One source-discovery GET and one GQL read per ontology relationship.</td></tr>
+<tr><td>Normalize entity IDs / group assertions</td><td>The visual node ID gets a <code>node:</code> prefix while the actual entity ID is retained separately. A deterministic local edge key groups the same subject/predicate/object tuple. Distinct source assertion IDs remain in evidence.</td><td>No entity IDs, assertions, index schema or stored relationships are rewritten.</td></tr>
+<tr><td>Drag, zoom, filter or choose a place</td><td>Only layout, selection and the visible subset change. Place focus follows the returned incoming relationships to show the relevant multi-hop branch.</td><td>No query, model call, graph mutation or re-indexing is needed for these interactions.</td></tr>
+<tr><td>Click Refresh from Search</td><td>The snapshot is replaced only if another bounded read succeeds. A failure is displayed and the previous snapshot is marked old.</td><td>Read requests only. Refresh does not rerun ingestion or make changed Blob text appear in the graph by itself.</td></tr>
+<tr><td>Close the viewer</td><td>The browser view is gone; stopping the C# process discards its in-memory snapshot/layout.</td><td>The managed source, graph, chunk index and KB remain in place.</td></tr>
+</tbody></table></div>
+<ol>
+<li><strong>Start with All places.</strong> Point to six entities and four arrows. Explain Person, Organization and Place colors.</li>
+<li><strong>Choose Seattle.</strong> Follow Avery &rarr; Contoso &rarr; Seattle. Switch to Austin and show Jordan &rarr; Fabrikam &rarr; Austin. These paths come from returned connections, not hardcoded node names.</li>
+<li><strong>Click Avery's worksFor arrow.</strong> Show the two returned source assertions, <code>avery.txt</code> and <code>roster.txt</code>. Expand identifiers/confidence to show traceability; confidence is not an accuracy guarantee.</li>
+<li><strong>Reset and inspect another entity.</strong> Explain that filters change only this display. The accessible entity/relationship lists provide the same selection behavior without using the canvas.</li>
+<li><strong>Point to the timestamp.</strong> This is a snapshot of the indexed graph. No automatic polling occurs, and Refresh is an explicit new Search read.</li>
+</ol>
+<div class="presenter"><strong>Say:</strong> "Azure created and stores these relationships. Cytoscape.js only draws the data our read-only C# backend fetched. Moving a circle or filtering Seattle does not change one fact in Azure."</div>
+<h3><span class="step">24-28 minutes.</span> Run the actual natural-language query</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+.\Show-Demo.ps1</code></pre>
+<p>This makes one real application-level natural-language retrieval request. Azure may make several internal model calls, so it incurs normal Search/model usage.</p>
+<h4>Explain the returned result, generated GQL and sources</h4>
+<pre><code>person_name   organization_name   organization_city
+Avery Chen    Contoso Robotics    Seattle</code></pre>
+<p>Say: <strong>"Search generated this GQL, executed it over the graph, and returned this row with source evidence. Our application is showing what the service returned, not a hardcoded answer."</strong> Column names and equivalent GQL can vary.</p>
+<p>The launcher also prints these source-document identifiers:</p>
+<ul><li><a href="https://gdsrc1fa00cf9.blob.core.windows.net/employee-documents/avery.txt">avery.txt in our source container</a></li><li><a href="https://gdsrc1fa00cf9.blob.core.windows.net/employee-documents/roster.txt">roster.txt in our source container</a></li></ul>
+<p class="small">These links do not bypass Storage authentication/network rules. The saved response contains hydrated snippets even when the browser cannot open the Blob URL directly.</p>
+<h3><span class="step">28-30 minutes.</span> Connect the output to the implementation and limits</h3>
+<p>Show <code>Requests.cs</code> and explain: <code>Source()</code> configures graph extraction; <code>KnowledgeBase()</code> configures retrieval; <code>Retrieve()</code> asks the question. Use <a href="#apis">section 7</a> for the API contracts.</p>
+<p>Close with three facts: the graph is derived from indexed documents, every result needs supporting evidence, and updates become visible only after ingestion and a new read. Mention that cache replay, large-corpus quality and private-only networking were not demonstrated. Leave the customer with <a href="#run-demo">the final command sheet</a>, not a resource-recreation procedure.</p>
+<details><summary>Optional follow-ups; each live query incurs usage</summary><pre><code>.\Show-Demo.ps1 -Question 'Which people work for organizations located in Austin?'
+
+dotnet .\bin\Release\net10.0\EntityGraphDemo.dll query-graph --config .\demo.local.json</code></pre><p>Austin is described in the corpus but was not part of the final recorded native check. The direct GQL command uses the built-in Seattle traversal and source evidence without a query-planning model call.</p></details>
+<details><summary>Offline preparation: no Azure or model calls</summary><pre><code>dotnet .\bin\Release\net10.0\EntityGraphDemo.dll self-test
+dotnet .\bin\Release\net10.0\EntityGraphDemo.dll plan --config .\demo.local.json</code></pre><p>If the Release binary needs building, use <code>dotnet build -c Release</code>. Offline success checks local code/payloads, not cloud readiness.</p></details>
+<div class="callout good"><strong>Recorded verification, not a live status badge:</strong> on 29 November 2026 at 14:36:43 IST (09:06:43 UTC), the actual launcher succeeded after cleanup. The saved response showed native model planning, successful generated GQL, the Seattle row, and both original document references. This HTML does not refresh that evidence.</div>
+<p>If a live call fails, say so and inspect the failure. You may show the saved evidence as a <strong>previously recorded result</strong>, never as a fresh live answer.</p>
+</section>
+
+<section id="operations"><h2>12. Freshness, cache, ontology updates and cost</h2>
+<h3>It is indexed knowledge, not a live read of every original file</h3>
+<p>Creating the source starts ingestion. Later source changes are reflected when the ingestion pipeline processes them; our generated indexer has a daily <code>P1D</code> schedule. Uploading or deleting a Blob does not instantly update every graph result. For a required refresh, inspect indexer state and use a supported, approved run procedure; then verify a new synchronization and the affected relationships.</p>
+<h3 id="cache-details">What is the role of caching in this knowledge graph?</h3>
+<p>Our cache is the <strong>ingestion enrichment cache</strong>. Search stores intermediate processed content in a generated Blob container and Table so supported later processing can reuse valid earlier outputs instead of rebuilding every upstream stage. It is not the graph index, a backup, model training data, or a cache of answers to user questions.</p>
+<pre><code>Original documents
+  -&gt; extracted text / chunks / embeddings
+       -&gt; reusable enrichment cache in Storage
+       -&gt; ontology-guided triple extraction
+            -&gt; managed graph index in Search</code></pre>
+<p>Example: if a supported ontology update adds a relationship type, already valid chunking/embedding output can be reused while the affected extraction stages run again. New extraction can still call the model and incur charges. The cache's purpose is selective reuse, not a promise of zero cost or zero reprocessing.</p>
+<div class="table-wrap"><table><caption>Cache conditions and their practical consequences</caption><thead><tr><th>Condition</th><th>What still works?</th><th>What is limited or needs attention?</th></tr></thead><tbody>
+<tr><td>No ingestion cache at source creation</td><td>The initial ontology-driven graph can be created. Direct GQL and a properly configured KB can query the completed graph; graph reads do not require a query-result cache.</td><td>Later ontology changes are not supported for this managed source workflow. The required cache cannot be added afterwards. Choose the initial ontology carefully or plan a separate new source if it must change.</td></tr>
+<tr><td>Cache configured at creation; <code>enableReprocessing: true</code></td><td>Supports reusable enrichment and the required lifecycle for later supported ontology changes or deferred attachment.</td><td>Storage costs, access and availability still matter. Changes must be followed by a new completed synchronization and result validation.</td></tr>
+<tr><td>Cache exists; <code>enableReprocessing: false</code></td><td>This setting suspends incremental reprocessing; it is not the same as never having a cache and does not itself erase the already stored graph.</td><td>It is not the configuration to rely on for ontology replay. Our update helper explicitly requires <code>true</code>. Do not toggle a working managed pipeline merely to demonstrate this setting.</td></tr>
+<tr><td>Cache storage is unreachable or lacks data permissions</td><td>Existing indexed facts may still be queryable independently of the failed ingestion run.</td><td>New ingestion/reprocessing can fail. Inspect the actual error; do not assume Search silently bypasses the broken cache or that old query results prove freshness.</td></tr>
+<tr><td>Source documents change</td><td>The indexer processes changes on a subsequent run; the cache can retain valid reusable output.</td><td>It does not make ingestion real-time. Our schedule is daily, and deletion handling depends on the configured soft-delete policy.</td></tr>
+<tr><td>Only the Cytoscape viewer snapshot is cached</td><td>Local filtering, zooming and page reloads can use the current server snapshot without more Search reads.</td><td>This is a separate, in-memory display cache. It does not enable ontology updates and is not the ingestion cache in Storage.</td></tr>
+</tbody></table></div>
+<h4>Our creation-time cache settings</h4>
+<p><strong>No cache does not mean the documents can never change.</strong> With the same ontology, subsequent ingestion can still process new or modified source documents. The no-cache restriction discussed here is the managed ontology-change lifecycle, not a requirement to cache every graph query. Deletion detection and synchronization checks remain necessary in either case.</p>
+<pre><code>azureBlobParameters.ingestionParameters.cache = {
+  "storageConnectionString": "ResourceId={{storage-resource-id}}",
+  "enableReprocessing": true
+}</code></pre>
+<p>The same GPv2 account holds documents and cache, but they use separate containers/tables. The Search system identity has <strong>Storage Blob Data Contributor</strong> and <strong>Storage Table Data Contributor</strong> on that account. Internal cache artifacts must not be modified manually or treated as a recoverable graph backup.</p>
+<div class="callout note"><strong>Do not mix up two API contracts.</strong> General standalone indexer documentation describes adding a cache to an existing indexer with a reset/full seed run. The managed entity-graph knowledge-source workflow specifically requires its reprocessing cache at source creation. The general indexer procedure is not a supported shortcut around that graph-source restriction.</div>
+<h4>What our cache does and does not prove</h4>
+<p>A reprocessing-enabled cache was configured when the source was created. It can support reprocessing after supported ontology changes without treating every stage as a completely new source build. Its Blob container and Table, matching the indexer's cache ID, were confirmed on the same Storage account as the documents.</p>
+<p><strong>Not independently tested:</strong> cache contents, a full ontology-change replay, or a cache-reuse cost/performance benchmark. Do not promise that reprocessing is free or that all stages will always be skipped.</p>
+<h3>Ontology updates</h3>
+<p>Our <code>update-ontology</code> command reads the source, requires its existing reprocessing-enabled cache, checks for active synchronization, and uses its ETag with <code>If-Match</code>. An attached ontology cannot be removed in this workflow. An accepted update does not prove the revised graph is ready: confirm a <strong>new</strong> synchronization and test the newly requested facts.</p>
+<h3>What incurs charges</h3>
+<ul><li>Azure AI Search compute/index storage and applicable operations.</li><li>Storage capacity/operations for documents and cache, plus Log Analytics usage.</li><li>Extraction and embedding model calls during ingestion/reprocessing.</li><li>Query-model tokens for natural-language planning and graph query generation.</li></ul>
+<p>During preview there is no additional entity-graph feature charge stated in the feature documentation; underlying services and model usage are still charged. Direct GQL avoids a query-planning model call, not all service cost. Offline <code>plan</code> and <code>self-test</code> do not call models.</p>
+<p>GlobalStandard deployments can process requests outside the deployment region. A West US 3 resource location is not by itself a promise that all model processing stays in West US 3. Check customer residency requirements before extending the demo.</p>
+</section>
+
+<section id="troubleshooting"><h2>13. Troubleshooting without random changes</h2>
+<div class="table-wrap"><table><caption>Start with the exact failing request</caption><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+<tr><td>401 / token acquisition failure</td><td>Correct Entra tenant/account, token expiry and token audience for the target service. Our app does not print tokens or sign in automatically.</td></tr>
+<tr><td>403</td><td>Identify whether it came from Search status, retrieve, Storage, or a model dependency. Check the actual caller's RBAC separately from NSP/firewall/public-access settings. A 403 does not by itself prove a missing role.</td></tr>
+<tr><td>502 / "All retrieval tasks failed"</td><td>Inspect activity and model metrics. Upstream model 429 throttling can surface as a Search 502. Check both token and request rate limits before repeating calls.</td></tr>
+<tr><td>Empty graph results</td><td>Confirm synchronization, source/indexer errors, the extracted relationships and ontology. Run direct GQL to distinguish graph data problems from natural-language planning problems.</td></tr>
+<tr><td>Missing graph index name</td><td>Read the source again after provisioning. Use returned <code>createdResources.graphIndex</code>; never invent a generated index name.</td></tr>
+<tr><td>Rows but no supporting sources</td><td>Check <code>includeReferences</code>, <code>includeReferenceSourceData</code>, hydration settings and returned references. Rows alone do not prove source provenance.</td></tr>
+<tr><td>Old results after file/ontology changes</td><td>Confirm a later completed synchronization, not the previous run's timestamp. The graph is not updated merely because a PUT or upload succeeded.</td></tr>
+<tr><td>Source Blob URL does not open</td><td>Check the browser user's Storage permissions and network path. A hydrated citation is not a public access link.</td></tr>
+</tbody></table></div>
+<h3>Our resolved operating path</h3>
+<p>The earlier native Chat Completions retrieval path returned an NSP-classified 403. Its exact provider-side cause remains unconfirmed. The working binding uses the supported native Responses model profile. It initially reached the model but hit rate limits, surfaced as 502; suitable throughput and propagation were then verified with real retrieval.</p>
+<p>This is an account of this deployment, not a claim that every similar 403 requires changing models. Keep the known-working configuration stable and use request IDs, activity and metrics to diagnose a new failure.</p>
+</section>
+
+<section id="boundaries"><h2>14. What you can confidently tell the customer</h2>
+<div class="grid"><div class="card"><h3>Demonstrated</h3><ul><li>Text documents and a custom inline ontology.</li><li>Managed graph extraction in Azure AI Search.</li><li>Direct GQL with hydrated evidence.</li><li>Native natural-language retrieval with generated GQL.</li><li>A real matching graph row and two original-source references.</li><li>Keyless Entra access and Search managed identity.</li><li>Source/cache sharing one Storage account.</li></ul></div><div class="card"><h3>Not demonstrated or not implemented</h3><ul><li>Large-corpus accuracy, recall, latency or concurrency benchmarks.</li><li>Perfect extraction, perfect entity resolution or guaranteed truth.</li><li>Private-only networking or document-level graph authorization.</li><li>Real-time updates, a full cache replay, or cost savings from cache.</li><li>A Foundry Agent or a separate graph database product.</li><li>Model fine-tuning, topic/community graphs or automatic full OWL reasoning.</li></ul></div></div>
+<p><strong>Keep the claim proportional:</strong> this small Seattle question can also be answered by ordinary text retrieval because the documents contain the answer. The purpose is to show the managed graph pipeline, explicit two-hop traversal and provenance. Graph value becomes clearer with more complex, validated relationship questions; this example alone does not prove superiority over every RAG approach.</p>
+</section>
+
+<section id="faq" class="qa"><h2>15. Questions a customer may ask</h2>
+<h3>Is the graph stored in the model?</h3><p>No. Search stores the managed graph index. Storage retains the source/cache. Models help extract facts and generate query plans; we are not training a new model on these two files.</p>
+<h3>Do we need Neo4j or Cosmos DB for this demo?</h3><p>No. This demo uses the managed graph capability in Azure AI Search. No separate graph database was deployed.</p>
+<h3>Does an ontology contain the answers?</h3><p>No. It defines what types of things and relationships to extract. The documents supply the facts. Extraction can still miss or misinterpret information.</p>
+<h3>Does the knowledge base create the graph?</h3><p>No. The graph-enabled knowledge source triggers graph extraction. The knowledge base references that source for retrieval.</p>
+<h3>Why do we have an embedding model if this is a graph?</h3><p>The source also creates a chunk/vector index. Embeddings support that ingestion/search capability; they are not the employment/location edges and do not perform the GQL traversal.</p>
+<h3>Are the graph query and answer hardcoded?</h3><p>Not in the natural-language launcher. The runtime generates GQL and returns real results. The separate <code>query-graph</code> command deliberately supplies a fixed traversal to verify the stored graph.</p>
+<h3>Are we calling Responses directly from C#?</h3><p>No. C# calls the Search knowledge-base retrieval API. Search uses its own managed identity and the native Responses model profile internally.</p>
+<h3>Can I swap the embedding model later?</h3><p>Do not treat that as a query-only change. The indexed vector schema and stored embeddings depend on ingestion configuration; plan a supported migration/rebuild when required. Our embedding deployment has not changed.</p>
+<h3>Does a cited source guarantee the result is correct?</h3><p>No. It provides traceability so we can inspect supporting text. It does not guarantee complete extraction, resolve conflicting documents automatically, or prove that the original document is true.</p>
+<h3>Can we give every customer user access to this graph?</h3><p>Only after defining who is entitled to the derived facts and evidence. This preview demo does not ingest source ACLs or sensitivity labels for graph security trimming.</p>
+<h3>Can the HTML run the live demo?</h3><p>No. It is intentionally an offline guide. Run the PowerShell launcher from the prepared Windows environment to make a real query.</p>
+</section>
+
+<section id="files"><h2>16. Where to look afterwards</h2>
+<div class="table-wrap"><table><caption>Files in the demo folder</caption><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>Show-Demo.ps1</code></td><td>The live customer launcher. Displays real rows, source URLs and generated GQL.</td></tr>
+<tr><td><code>Show-Graph.ps1</code>, <code>GraphViewData.cs</code>, <code>GraphViewer.cs</code>, <code>viewer\</code></td><td>Optional read-only local graph explorer: actual IDs, directed relationships, place focus and hydrated evidence. No model calls.</td></tr>
+<tr><td><code>Foundry-IQ-POC-Architecture.svg</code></td><td>Full-size standalone Azure-icon architecture diagram. The same diagram is embedded in this HTML.</td></tr>
+<tr><td><code>Requests.cs</code></td><td>Source creation, ontology serialization, KB, retrieve and direct GQL request bodies.</td></tr>
+<tr><td><code>Program.cs</code></td><td>Command routing, readiness checks and operation sequencing.</td></tr>
+<tr><td><code>AzureConnection.cs</code></td><td>HTTP calls, in-memory Entra tokens, scoped destination checks and request-ID errors.</td></tr>
+<tr><td><code>DemoConfig.cs</code></td><td>Configuration validation; separate ingestion and retrieval model settings.</td></tr>
+<tr><td><code>data\ontology.json</code>, <code>data\*.txt</code></td><td>The actual ontology and fictional source files.</td></tr>
+<tr><td><code>demo.local.json</code></td><td>Active environment configuration. Preserve the working KB and retrieval binding.</td></tr>
+<tr><td><code>retrieval.local.json</code></td><td>The most recent saved real retrieval response. It is historical evidence until another live query is run.</td></tr>
+<tr><td><code>verification-status.local.json</code></td><td>Timestamped verification facts from the completed customer-command check.</td></tr>
+<tr><td><code>graph-assets.local.json</code></td><td>Generated resource names, cache ID and active KB. Use <code>activeKnowledgeBaseName</code>, not its historical compatibility field.</td></tr>
+<tr><td><code>unused-resource-cleanup-result.local.json</code></td><td>Confirmed cleanup and successful post-cleanup demo verification.</td></tr>
+</tbody></table></div>
+<h3>Official technical references</h3>
+<p>These links support the API and prerequisite details; this guide explains our deployed demo rather than comparing sample approaches.</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-entity-graph">Entity graph: graphExtraction, GQL, hydration and limitations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/agentic-knowledge-source-how-to-blob">Blob knowledge source: ingestion and dependencies</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-create-knowledge-base">Knowledge bases: model configuration and supported native profiles</a></li>
+<li><a href="https://learn.microsoft.com/en-us/rest/api/searchservice/knowledge-sources?view=rest-searchservice-2026-11-01-preview">Knowledge sources REST reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/rest/api/searchservice/knowledge-retrieval?view=rest-searchservice-2026-11-01-preview">Knowledge retrieval REST reference</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/search-how-to-managed-identities">Search managed identities and access</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/search-indexer-howto-access-private#shared-private-link-support-matrix">Private connectivity support matrix for a separate private-network design</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/enrichment-cache-how-to-configure">Enrichment cache: GPv2, Blob/Table permissions, reprocessing and limitations</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/search-how-to-index-azure-blob-changed-deleted#native-blob-soft-delete">Blob soft-delete detection: versioning and retention requirements</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-install-foundry-iq-skills">Official Foundry IQ skills plugin installation</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/architecture/icons/">Official Microsoft Azure architecture icons and use terms</a></li>
+<li><a href="https://learn.microsoft.com/en-us/entra/architecture/architecture-icons">Official Microsoft Entra architecture icons and use terms</a></li>
+</ul>
+<p class="small"><strong>Architecture artwork:</strong> service icons are from Microsoft's Azure Public Service Icons V25 pack; the Entra ID icon is from the official Microsoft Entra architecture icon collection (October 2023). They are used for their permitted architectural/documentation purpose. Artwork is embedded unchanged; component labels, layout and arrows explain this POC. Cytoscape.js is a separate MIT-licensed visualization library, not a Microsoft graph database.</p>
+</section>
+
+<section id="supply-chain-demo"><span class="tag">Realistic business scenario</span><h2>Supply-chain disruption: from a factory incident to customer exposure</h2>
+<p class="lead">A flood pauses production at <strong>Penang Electronics Plant</strong>. Which products and customers have a dependency on that factory, and which approved suppliers could be investigated as alternatives?</p>
+<p>The businesses and records are fictional. The Azure graph, entity IDs, GQL results, source assertions and browser reads are real. <strong>Cytoscape does not contain a hardcoded supply-chain graph.</strong> The backend discovers the new source's ontology and generated graph index, reads the stored relationships with hydrated evidence, and sends that snapshot to the local page.</p>
+<div class="flow">18 text documents &rarr; graph-enabled Blob source &rarr; Azure model-assisted extraction &rarr; managed Search graph<br><br>Stored graph &rarr; bounded, read-only GQL &rarr; Cytoscape + evidence inspector<br><br>Natural-language question &rarr; separate native KB &rarr; Azure-generated GQL + source references</div>
+<h3>Why several documents are necessary</h3>
+<div class="table-wrap"><table><thead><tr><th>Business record</th><th>Facts it supplies</th></tr></thead><tbody>
+<tr><td>Supplier and location registers (2)</td><td>Five suppliers operate six factories; each factory has a city.</td></tr>
+<tr><td>Manufacturing capability records (2)</td><td>Which factories produce each of the six components.</td></tr>
+<tr><td>Component approval registers (2)</td><td>Which supplier is approved for each exact component. Capability alone is not procurement approval.</td></tr>
+<tr><td>Product bills of materials (5)</td><td>Which components each finished product requires.</td></tr>
+<tr><td>Customer contracts (6)</td><td>Which products each customer purchases. Some customers purchase both exposed and non-exposed products.</td></tr>
+<tr><td>Incident report (1)</td><td>Penang Flood Disruption SC-2026-017 affects Penang Electronics Plant, not every factory owned by the supplier.</td></tr>
+</tbody></table></div>
+<p>The ontology has seven classes and seven directed relationships: <code>Supplier operates Factory</code>, <code>Factory locatedIn Place</code>, <code>Factory produces Component</code>, <code>Product requires Component</code>, <code>Customer purchases Product</code>, <code>Incident affects Factory</code> and <code>Supplier approvedFor Component</code>. Notice that product and customer arrows point <em>towards their dependencies</em>; impact analysis follows those relationships in reverse where necessary.</p>
+<h3>What the live graph demonstrates</h3>
+<div class="table-wrap"><table><thead><tr><th>Finding</th><th>Verified result</th></tr></thead><tbody>
+<tr><td>Loaded graph</td><td>35 entities, 52 logical directed relationships and evidence from all 18 documents. These are snapshot counts, not a promise about every future extraction.</td></tr>
+<tr><td>Reported factory</td><td>Penang Electronics Plant.</td></tr>
+<tr><td>Components made there</td><td>Orion Control Module CM-410 and Vega Sensor Board SB-220.</td></tr>
+<tr><td>Potentially affected products</td><td>Aurora Warehouse Robot WR-100, Stratus Inspection Drone ID-200 and Beacon Service Robot SR-300.</td></tr>
+<tr><td>Potentially affected customers</td><td>Bluehaven Logistics, Clearwater Utilities, Stonebridge Retail and Redwood Healthcare. A customer is counted once even when several paths reach it.</td></tr>
+<tr><td>Approved sourcing candidates</td><td>Meridian Circuits: Orion Control Module CM-410 through Johor Electronics Plant. Harbor Microdevices: Vega Sensor Board SB-220 through Cebu Electronics Plant.</td></tr>
+<tr><td>Useful controls</td><td>No dependency path from this incident was found to Summit Sorting Arm SA-400, Lumen Monitoring Gateway MG-500, Seabrook Manufacturing or Silverline Telecom. Shared supplier ownership or a shared customer does not automatically propagate exposure.</td></tr>
+</tbody></table></div>
+<div class="callout note"><strong>Do not overstate the result.</strong> A factory dependency is potential exposure, not a confirmed late shipment. An approved alternative must have a matching component approval and a manufacturing path through another factory, but availability, spare capacity, transport, qualification lead time and other incidents are not verified. No path found is not proof of safety or of a complete graph.</div>
+<h3>Customer walkthrough</h3>
+<ol><li>Open <a href="http://127.0.0.1:5088/">the supply-chain viewer</a>. Start with <strong>Full network</strong>; point out the seven type colors, shared components and branching product/customer dependencies.</li><li>Select <strong>Trace incident impact</strong>. Show the reported factory, two components, three products and four customers. This view contains 11 entities and 13 stored relationships.</li><li>Select <strong>Compare approved alternatives</strong>. This adds two candidate suppliers, two other factories and six existing relationships: 15 entities and 19 relationships in the focused view.</li><li>Click the <strong>Meridian Circuits &rarr; approvedFor &rarr; Orion Control Module CM-410</strong> arrow. Inspect the approval-register snippet, then inspect its factory's <code>produces</code> relationship. Both approvals and manufacturing capability matter.</li><li>Return to the full network. Compare the other factory operated by Northstar Components and the products/customers with no path to this selected incident. Explain why graph direction and exact component identity prevent over-counting.</li><li>Optionally run <code>Show-SupplyChain.ps1</code> once to contrast deterministic local path analysis with model-backed native query planning. Inspect the actual generated GQL and references rather than treating a plausible answer as verification.</li></ol>
+<h3>Exactly what the browser computes</h3>
+<p>The browser follows extracted <code>affects</code> and <code>produces</code> edges, reverse <code>requires</code> edges, and reverse <code>purchases</code> edges. Candidate sourcing requires the same component to be reached through <code>approvedFor</code> and <code>operates &rarr; produces</code>, with a different factory from those affected by the selected incident. It deduplicates by actual entity ID, not display name. Counts and filtered subgraphs are local calculations; <strong>no synthetic relationship is written to Search or added to the diagram</strong>.</p>
+<h3>Isolation, extraction quality and operating details</h3>
+<p>The new profile is <code>supply-chain.local.json</code>: container <code>supply-chain-documents</code>, source <code>supply-chain-ks</code>, graph <code>supply-chain</code> and KB <code>supply-chain-kb</code>. The source reports generated graph index <code>supply-chain-ks-graph-index</code>. The existing Search service, Storage account, model deployments and Search managed identity are reused. The operator received one separately approved Blob Data Contributor grant on the new source container only. Employee data/configuration, network rules and model capacities were not changed.</p>
+<p>The first extraction returned only 44 relationships, despite zero failed documents: two source records contributed no extracted edges. Their factory/supplier/component labels were clarified, the two Blob updates were conditional on their ETags, and incremental indexing was requested without a reset or ontology change. The new completed run reported 18 processed documents and zero failures; cache reuse and per-document model savings were not measured. The subsequent real graph read returned all 52 intended relationships and source evidence from all 18 documents. This is why a successful indexer status is not a substitute for checking business relationships.</p>
+<p>The managed preview pipeline also reports optional-input and projection warnings. The read-only graph responses had no execution warnings; that does not erase ingestion warnings or establish universal extraction quality. Inspect the saved indexer status when diagnosing future changes.</p>
+<p>New ingestion, embeddings and source/cache/index storage incur normal Azure usage. Native questions use the existing <code>chat-responses</code> deployment and incur model usage; visual filters and cached page reloads do not. Startup and explicit refresh perform one bounded Search graph read per ontology relationship (seven for this profile). New graph creation used the approved independent C#/REST application and <code>2026-11-01-preview</code>, not the Windows ARM64-blocked plugin. Source permissions do not automatically propagate to graph readers.</p>
+<p class="small">Source files: <code>data\supply-chain\documents</code>. Ontology: <code>data\supply-chain\ontology.json</code>. Actual snapshot: <code>supply-chain-graph-verified.local.json</code>. Native retrieval: <code>supply-chain-retrieval.local.json</code>. Ownership and scoped grant: <code>supply-chain-deployment.local.json</code>. These are local evidence/configuration files; do not present saved output as a fresh live query. Do not delete the shared Storage account, Search service, models or resource group when cleaning up this scenario.</p>
+</section>
+
+<section id="run-demo" class="run-card"><span class="tag">Keep this open during the meeting</span><h2>Final command sheet: PowerShell, graph and localhost</h2>
+<h3 id="run-supply-chain">Supply-chain business demo: recommended presentation</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+
+# If the viewer is already running, just open it.
+Start-Process 'http://127.0.0.1:5088/'
+
+# Otherwise start it in a dedicated PowerShell window and keep it open.
+.\Show-SupplyChainGraph.ps1</code></pre>
+<p>Choose <strong>Trace incident impact</strong>, then <strong>Compare approved alternatives</strong>, and click an arrow for its source evidence. Startup and explicit refresh use Search reads but no model calls. The default port 5088 is reserved for this scenario; the employee viewer remains on 5087.</p>
+<pre><code># One optional model-backed native question:
+.\Show-SupplyChain.ps1
+
+# Direct stored-graph output in PowerShell, without the query model:
+dotnet .\bin\Release\net10.0\EntityGraphDemo.dll export-graph --config .\supply-chain.local.json
+
+# Inspect the viewer's cached snapshot without another Search read:
+Invoke-RestMethod 'http://127.0.0.1:5088/api/graph' |
+    Select-Object nodeCount, edgeCount, sourceDocumentCount, fetchedAt</code></pre>
+<p><code>export-graph</code> is the ontology-driven command for the supply-chain profile. The older <code>query-graph</code> command below deliberately retains its original employee/Seattle verification query. Do not recreate the source, upload documents or rerun infrastructure during a presentation.</p>
+<h3>Original employee demo: unchanged source and knowledge base</h3>
+<p>Use <strong>Windows PowerShell 5.1 or PowerShell 7</strong> on the prepared machine. Azure CLI must already be signed in to the intended environment. These commands reuse <code>demo.local.json</code>; do not replace it or rerun infrastructure deployment.</p>
+<h3>1. Open this HTML reference</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+Start-Process '.\Foundry-IQ-Entity-Graph-Guide.html'</code></pre>
+<p>The guide works offline, including its Azure-icon diagram. Its external documentation links need internet access. Opening this HTML does not execute the live demo or contact Azure.</p>
+<h3>2. Only if the Release application needs building</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+dotnet build -c Release
+dotnet .\bin\Release\net10.0\EntityGraphDemo.dll self-test</code></pre>
+<p>The build needs the .NET 10 SDK. Stop the local viewer processes before rebuilding because Windows locks their DLL while it is running; restarting the viewers does not change Azure data. <code>self-test</code> uses offline fixtures and makes no Azure/model calls; it is not a cloud-health test. Node/npm is not required to run the bundled graph viewer.</p>
+<h3 id="run-native">3. Run the natural-language demo in PowerShell</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+.\Show-Demo.ps1</code></pre>
+<p><strong>What it does:</strong> calls <code>employees-clean-kb/retrieve</code> with the Seattle question. The native runtime uses the query model to generate and execute GQL, then returns rows and hydrated source references. <strong>This incurs model and Search usage.</strong></p>
+<pre><code>Expected values in a successful response:
+Avery Chen    Contoso Robotics    Seattle
+
+Source evidence: avery.txt and roster.txt
+Also inspect: the Azure-generated GQL printed by the launcher.</code></pre>
+<p>Returned column aliases can vary. Success means the actual expected relationship and joined source evidence were returned, not merely an HTTP-success message. If the command fails, show the error honestly; do not present saved output as a fresh response.</p>
+<details><summary>Optional Austin natural-language question: another model-backed call</summary><pre><code>.\Show-Demo.ps1 -Question 'Which people work for organizations located in Austin?'</code></pre><p>The stored Austin branch was verified by direct GQL and the viewer. This optional command is a separate live natural-language request and can incur additional model usage.</p></details>
+<h3>4. Show the stored graph in PowerShell without the query model</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+dotnet .\bin\Release\net10.0\EntityGraphDemo.dll query-graph --config .\demo.local.json</code></pre>
+<p><strong>What it does:</strong> discovers the generated graph index, executes the supplied Seattle two-hop GQL and prints its JSON/evidence. This is a fixed traversal for verification, not natural-language query generation. It makes normal Search reads but no query-model call.</p>
+<h3>5. Start the visual graph from PowerShell</h3>
+<pre><code># Run from your KnowledgeGraph-Demo clone root.
+.\Show-Graph.ps1</code></pre>
+<p>Wait for <code>Graph viewer ready: http://127.0.0.1:5087/</code>. Keep this terminal running. Startup fetches the graph using read-only Search requests; it does not call a model or change the existing graph.</p>
+<h3>6. Open the graph through localhost</h3>
+<p>Use a <strong>second PowerShell window</strong>, because the launcher keeps its first window busy:</p>
+<pre><code>Start-Process 'http://127.0.0.1:5087/'</code></pre>
+<p>Or enter <a href="http://127.0.0.1:5087/">http://127.0.0.1:5087/</a> in the browser. <code>127.0.0.1</code> is this machine's loopback address. Use this exact URL rather than substituting <code>localhost</code>: the viewer deliberately validates its configured Host/origin.</p>
+<ol><li>Show the loaded six entities, four relationships and two documents.</li><li>Select <strong>Seattle</strong> to show Avery &rarr; Contoso &rarr; Seattle; select <strong>Austin</strong> for the other branch.</li><li>Click a node or arrow and inspect snippets plus assertion/chunk/parent identifiers.</li><li>Use <strong>Reset</strong> or <strong>Fit graph</strong>; these only affect the display.</li><li>Use <strong>Refresh from Search</strong> only when a new read is useful. It rereads the indexed graph, not the Blob files.</li></ol>
+<details><summary>If the viewer is already running, or port 5087 is busy</summary>
+<p>If this viewer is already running, simply open its URL; do not start a duplicate. To check the local service without a model call:</p>
+<pre><code>Invoke-RestMethod 'http://127.0.0.1:5087/api/health'
+Invoke-RestMethod 'http://127.0.0.1:5087/api/graph' |
+    Select-Object nodeCount, edgeCount, sourceDocumentCount, fetchedAt</code></pre>
+<p>Both endpoints use local state and do not initiate another Search read. If another application owns the port, choose a free port instead:</p>
+<pre><code># First window: start on another port.
+# Run from your KnowledgeGraph-Demo clone root.
+.\Show-Graph.ps1 -Port 5089
+
+# Second window: use the same port in the URL.
+Start-Process 'http://127.0.0.1:5089/'</code></pre></details>
+<h3>7. Stop the viewer, not the Azure graph</h3>
+<p>In the terminal where you started <code>Show-Graph.ps1</code>, press <strong>Ctrl+C</strong>. Closing only the browser does not stop that backend. Stopping the local process does not delete or modify the knowledge source, graph index, KB, documents, cache or models.</p>
+<div class="callout good"><strong>One-line customer summary:</strong> "Azure AI Search builds and stores the graph from our documents. The knowledge base lets us ask relationship questions. Cytoscape.js only visualizes the same existing graph, with source evidence and no graph changes."</div>
+</section>
+<footer>Prepared for the existing GraphDemo deployment on 29 November 2026. Entity graph is Public Preview. API version used by our app: <strong>2026-11-01-preview</strong>. All diagrams are explanatory; the verification timestamp identifies a recorded successful run, not ongoing health monitoring. No Azure credentials are embedded in this guide.</footer>
+</main>
+</div>
+<script>
+"use strict";
+document.getElementById("print-guide").addEventListener("click", function () { window.print(); });
+document.getElementById("download-architecture").addEventListener("click", function () {
+  const svg = document.getElementById("poc-architecture").outerHTML;
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Foundry-IQ-POC-Architecture.svg";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+});
+let detailsBeforePrint = [];
+window.addEventListener("beforeprint", function () {
+  detailsBeforePrint = Array.from(document.querySelectorAll("details"), function (item) { return [item, item.open]; });
+  detailsBeforePrint.forEach(function (entry) { entry[0].open = true; });
+});
+window.addEventListener("afterprint", function () {
+  detailsBeforePrint.forEach(function (entry) { entry[0].open = entry[1]; });
+  detailsBeforePrint = [];
+});
+</script>
+</body>
+</html>

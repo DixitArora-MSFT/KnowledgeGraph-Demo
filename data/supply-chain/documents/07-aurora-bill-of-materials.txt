@@ -1,0 +1,10 @@
+FICTIONAL DEMO DATA - Product bill of materials BOM-WR100, revision 8.
+Product: Aurora Warehouse Robot WR-100.
+Released: 23 November 2026. Record owner: Product Engineering.
+
+Aurora Warehouse Robot WR-100 requires Orion Control Module CM-410.
+Aurora Warehouse Robot WR-100 requires Vega Sensor Board SB-220.
+Aurora Warehouse Robot WR-100 requires Atlas Power Unit PU-300.
+Aurora Warehouse Robot WR-100 requires Titan Actuator AC-120.
+
+Each robot uses one of each listed component. This bill of materials defines product dependencies. It does not identify a sole manufacturing source or claim that a component disruption has already delayed a customer order.

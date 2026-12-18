@@ -1,0 +1,20 @@
+FICTIONAL DEMO DATA - Regional manufacturing capability register PC-REG-028.
+Effective date: 27 November 2026. Record owner: Manufacturing Engineering.
+
+Manufacturing site: Johor Electronics Plant. This site is a factory.
+Johor Electronics Plant produces Orion Control Module CM-410, a component.
+Johor Electronics Plant produces Lyra Display Panel DP-200, a component.
+
+Manufacturing site: Cebu Electronics Plant. This site is a factory.
+Cebu Electronics Plant produces Vega Sensor Board SB-220, a component.
+
+Manufacturing site: Da Nang Electronics Plant. This site is a factory.
+Da Nang Electronics Plant produces Nova Communications Module NM-510, a component.
+
+Manufacturing site: Brno Mechanical Plant. This site is a factory.
+Brno Mechanical Plant produces Titan Actuator AC-120, a component.
+
+Manufacturing site: Monterrey Power Plant. This site is a factory.
+Monterrey Power Plant produces Atlas Power Unit PU-300, a component.
+
+These records establish manufacturing capability only. Current inventory, changeover time, spare capacity, transport availability and the date of the next shipment require separate confirmation. Manufacturing capability does not automatically confer procurement approval.

@@ -1,0 +1,11 @@
+FICTIONAL DEMO DATA - Manufacturing location register FL-2026-11.
+Effective date: 27 November 2026. Record owner: Manufacturing Engineering.
+
+Penang Electronics Plant is located in Penang.
+Da Nang Electronics Plant is located in Da Nang.
+Johor Electronics Plant is located in Johor.
+Brno Mechanical Plant is located in Brno.
+Monterrey Power Plant is located in Monterrey.
+Cebu Electronics Plant is located in Cebu.
+
+Locations describe the manufacturing sites, not the registered offices of their supplier owners. This register contains no stock balances or delivery commitments.

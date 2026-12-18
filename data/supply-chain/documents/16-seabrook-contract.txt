@@ -1,0 +1,6 @@
+FICTIONAL DEMO DATA - Customer framework agreement CUST-SM-2026.
+Customer: Seabrook Manufacturing. Term: July 2026 to June 2027.
+
+Seabrook Manufacturing purchases Summit Sorting Arm SA-400.
+
+The December planning schedule includes 30 sorting arms. Factory capability and component requirements are recorded separately. An absence of a demonstrated path from a selected incident means no exposure path was found in the loaded graph, not a guarantee of uninterrupted future deliveries.

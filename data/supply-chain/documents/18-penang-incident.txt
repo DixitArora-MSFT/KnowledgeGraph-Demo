@@ -1,0 +1,9 @@
+FICTIONAL DEMO DATA - Incident report SC-2026-017, initial assessment.
+Incident name: Penang Flood Disruption SC-2026-017.
+Reported: 28 November 2026 at 09:00 local time. Record owner: Supply Continuity.
+
+Penang Flood Disruption SC-2026-017 affects Penang Electronics Plant.
+
+Water entered the site's electrical switch room. Production at this factory is paused while electrical safety inspections are completed. A restart date has not been confirmed. This report's affected-site scope is Penang Electronics Plant only.
+
+Use the production capability records to identify components made at this site, product bills of materials to identify dependent products, and customer contracts to identify purchasing customers. Approved supplier registers and regional capability records can identify alternative sourcing candidates. Available inventory, spare capacity and customer delivery dates require separate confirmation. This report does not establish a disruption at another factory or a confirmed late customer shipment.

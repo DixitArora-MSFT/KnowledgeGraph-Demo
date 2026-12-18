@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Read-only visualization of the existing Azure AI Search entity graph, with actual source evidence.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/viewer.css">
+<script src="/vendor/cytoscape.min.js" defer></script>
+<script src="/graph-state.js" defer></script>
+<script src="/viewer.js" defer></script>
+<title>Foundry IQ | Live Graph Explorer</title>
+</head>
+<body>
+<header><div><div class="eyebrow">Foundry IQ / Azure AI Search</div><h1 id="viewer-title">Explore the knowledge graph</h1><p id="viewer-subtitle">Real entities. Stored relationships. Traceable evidence.</p></div><div class="header-actions"><span class="read-only">READ ONLY</span><button id="refresh" type="button">Refresh from Search</button></div></header>
+<main>
+<div id="status" class="status" role="status" aria-live="polite">Loading the current server snapshot...</div>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="stats" aria-label="Loaded graph counts"><div><strong id="node-count">-</strong><span>Entities loaded</span></div><div><strong id="edge-count">-</strong><span>Relationships loaded</span></div><div><strong id="source-count">-</strong><span>Source documents</span></div><div><strong>0</strong><span>Model calls for this view</span></div></div>
+<section id="business" class="support business" aria-label="Supply-chain incident analysis" hidden>
+<div class="business-heading"><div><div class="eyebrow">Fictional business records / Actual extracted graph</div><h2>Which products and customers could be exposed?</h2><p>Follow the selected factory incident through component dependencies and customer contracts.</p></div><label>Reported incident<select id="incident"></select></label></div>
+<div class="business-actions" role="group" aria-label="Business graph views"><button type="button" id="show-network" aria-pressed="true">Full network</button><button type="button" id="show-impact" aria-pressed="false">Trace incident impact</button><button type="button" id="show-alternatives" aria-pressed="false">Compare approved alternatives</button></div>
+<div id="impact-counts" class="business-stats" aria-live="polite"></div>
+<div id="impact-results" class="business-results"></div>
+<p class="muted">Derived from paths in the loaded graph, not an inventory or delivery forecast. An alternative needs both a component approval and a manufacturing path through a different factory. Availability, spare capacity and other incidents are not verified. No path found does not prove that a product is safe.</p>
+</section>
+<div class="workspace">
+<section class="graph-panel" aria-label="Interactive entity graph">
+<div class="toolbar"><label>Find an entity<input id="search" type="search" placeholder="Name or type..." autocomplete="off"></label><label>Focus on a place<select id="place"><option value="">All places</option></select></label><label>Type + neighbors<select id="type"><option value="">All types</option></select></label><button id="reset" type="button">Reset</button><button id="fit" type="button">Fit graph</button></div>
+<div id="legend" class="legend" aria-label="Entity type colors"></div>
+<div id="graph" role="region" aria-label="Zoomable graph. Use the entity and relationship list below for keyboard access."></div>
+<div class="graph-footer"><span id="visible-count">Waiting for data</span><span>Drag nodes &middot; Scroll to zoom &middot; Click to inspect</span></div>
+<div id="empty" class="empty" hidden>No entities match these filters. Reset to show the loaded graph.</div>
+</section>
+<aside class="inspector" aria-label="Selection details"><div class="inspector-heading"><span class="eyebrow">Evidence inspector</span><h2 id="selection-title">Select an entity or relationship</h2></div><div id="selection-details"><p>Click a node or arrow to inspect actual entity IDs, relationship assertions and source snippets.</p><p>No model is used to draw or explain these relationships.</p></div></aside>
+</div>
+<section class="support"><h2>Explore without the canvas</h2><p class="muted">The same visible entities and relationships, accessible by keyboard. Counts above describe the loaded snapshot; filters affect the view below.</p><div class="item-lists"><div><h3>Entities</h3><div id="entity-list" class="item-list"></div></div><div><h3>Relationships</h3><div id="edge-list" class="item-list"></div></div></div></section>
+<section id="warnings-section" class="support warnings" hidden><h2>Read limits and service warnings</h2><ul id="warnings"></ul></section>
+<section class="support"><h2>What you are seeing</h2><p id="scope">A bounded view of the existing ontology relationships, not a new graph or a database copy.</p><p class="muted">Types are confirmed by the ontology-constrained GQL patterns. Multiple source assertions for the same directed relationship are grouped into one visual arrow. A citation provides traceability, not automatic document access or proof that the original text is true.</p><dl id="metadata" class="metadata"></dl><details><summary>Show the actual read-only GQL requests</summary><div id="queries"></div></details><p class="muted">No automatic polling. Refresh reads Search again and incurs normal Search query usage, but no model calls. Azure resources, the original knowledge base and Show-Demo.ps1 are not changed.</p></section>
+</main>
+<footer>Local visualization only &middot; Azure AI Search entity graph preview &middot; Cytoscape.js 3.35.0 &middot; <a href="/vendor/LICENSE.cytoscape.txt">MIT license</a></footer>
+</body>
+</html>

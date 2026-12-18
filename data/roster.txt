@@ -1,0 +1,4 @@
+Avery Chen works for Contoso Robotics.
+Contoso Robotics is located in Seattle.
+Jordan Davis works for Fabrikam Analytics.
+Fabrikam Analytics is located in Austin.

@@ -1,0 +1,9 @@
+FICTIONAL DEMO DATA - Product bill of materials BOM-ID200, revision 5.
+Product: Stratus Inspection Drone ID-200.
+Released: 23 November 2026. Record owner: Product Engineering.
+
+Stratus Inspection Drone ID-200 requires Orion Control Module CM-410.
+Stratus Inspection Drone ID-200 requires Vega Sensor Board SB-220.
+Stratus Inspection Drone ID-200 requires Nova Communications Module NM-510.
+
+The drone shares two component designs with the warehouse robot but has a different communications assembly. This document contains no customer list; the customer contracts identify who purchases this product. Dependency exposure is not a confirmed shipment delay.

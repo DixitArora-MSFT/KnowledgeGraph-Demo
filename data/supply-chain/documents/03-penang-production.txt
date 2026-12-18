@@ -1,0 +1,7 @@
+FICTIONAL DEMO DATA - Penang production capability record PC-PEN-041.
+Approved revision: 6, effective 24 November 2026.
+
+Penang Electronics Plant produces Orion Control Module CM-410.
+Penang Electronics Plant produces Vega Sensor Board SB-220.
+
+Orion Control Module CM-410 is a controller assembly. Vega Sensor Board SB-220 is a sensing assembly. These are separate physical components. This capability record states which components the site manufactures, not whether the site is currently operational. Refer to incident reporting for operational disruptions and the supplier approval register for approved sourcing.

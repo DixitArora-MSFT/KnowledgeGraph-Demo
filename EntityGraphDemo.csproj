@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestoreSources></RestoreSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Update="data\**\*;demo.example.json;supply-chain.example.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="viewer\index.html;viewer\viewer.css;viewer\viewer.js;viewer\graph-state.js;viewer\vendor\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

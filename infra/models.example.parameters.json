@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "ingestionDeployment": { "value": "chat" },
+    "ingestionModel": { "value": "gpt-5.6-luna" },
+    "ingestionVersion": { "value": "2026-07-09" },
+    "ingestionSku": { "value": "GlobalStandard" },
+    "ingestionCapacity": { "value": 10 },
+    "retrievalDeployment": { "value": "chat-responses" },
+    "retrievalModel": { "value": "gpt-6-luna" },
+    "retrievalVersion": { "value": "2026-09-22" },
+    "retrievalSku": { "value": "GlobalStandard" },
+    "retrievalCapacity": { "value": 100 },
+    "embeddingDeployment": { "value": "embedding" },
+    "embeddingModel": { "value": "text-embedding-3-small" },
+    "embeddingVersion": { "value": "1" },
+    "embeddingSku": { "value": "GlobalStandard" },
+    "embeddingCapacity": { "value": 120 }
+  }
+}

@@ -1,0 +1,11 @@
+bin/
+obj/
+viewer/node_modules/
+*.local.json
+*.local.log
+infra/main.json
+infra/perimeter*.json
+infra/resources.json
+infra/historical/*.json
+*.local/
+*.log

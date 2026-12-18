@@ -1,0 +1,12 @@
+{
+  "name": "entity-graph-demo-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Locally bundled visualization assets and offline tests; no frontend build required.",
+  "scripts": {
+    "test": "node --test graph-state.test.cjs"
+  },
+  "dependencies": {
+    "cytoscape": "3.35.0"
+  }
+}

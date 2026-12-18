@@ -1,0 +1,7 @@
+FICTIONAL DEMO DATA - Customer framework agreement CUST-CU-2026.
+Customer: Clearwater Utilities. Term: November 2026 to October 2027.
+
+Clearwater Utilities purchases Stratus Inspection Drone ID-200.
+Clearwater Utilities purchases Lumen Monitoring Gateway MG-500.
+
+The December planning schedule includes 20 inspection drones and 60 monitoring gateways. The contract is evidence of the customer-to-product relationships. It does not map factory dependencies or certify operational conditions at supplier sites. A risk on one product does not imply the same risk on the customer's other product.

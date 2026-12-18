@@ -1,0 +1,7 @@
+FICTIONAL DEMO DATA - Customer framework agreement CUST-SR-2026.
+Customer: Stonebridge Retail. Term: September 2026 to August 2027.
+
+Stonebridge Retail purchases Beacon Service Robot SR-300.
+Stonebridge Retail purchases Aurora Warehouse Robot WR-100.
+
+The December planning schedule includes 24 service robots and 16 warehouse robots. The two products have different bills of materials and may share some components. Count this business once when reporting potentially exposed customers, even when several affected products or component paths lead to it.

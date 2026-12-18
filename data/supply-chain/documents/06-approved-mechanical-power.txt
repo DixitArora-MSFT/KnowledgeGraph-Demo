@@ -1,0 +1,12 @@
+FICTIONAL DEMO DATA - Approved mechanical and power supplier register ASL-MP-2026-11.
+Effective date: 27 November 2026. Record owner: Supplier Quality.
+
+Supplier: Alpine Precision. Component: Titan Actuator AC-120.
+Alpine Precision is an approved supplier for the component Titan Actuator AC-120.
+The procurement approval is recorded in this register.
+
+Supplier: Cedar Power Systems. Component: Atlas Power Unit PU-300.
+Cedar Power Systems is an approved supplier for the component Atlas Power Unit PU-300.
+The procurement approval is recorded in this register.
+
+These are component-level procurement approvals. Neither this register nor a purchasing contract establishes a factory's current stock or ability to expedite production. Procurement must check both a component approval and the supplying factory's manufacturing capability before evaluating a sourcing alternative.

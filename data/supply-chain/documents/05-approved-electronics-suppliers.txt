@@ -1,0 +1,11 @@
+FICTIONAL DEMO DATA - Approved electronics supplier register ASL-E-2026-11.
+Effective date: 27 November 2026. Record owner: Supplier Quality.
+
+Northstar Components is approved for Orion Control Module CM-410.
+Northstar Components is approved for Vega Sensor Board SB-220.
+Northstar Components is approved for Nova Communications Module NM-510.
+Meridian Circuits is approved for Orion Control Module CM-410.
+Meridian Circuits is approved for Lyra Display Panel DP-200.
+Harbor Microdevices is approved for Vega Sensor Board SB-220.
+
+Approval is component-specific. An approval for one component is not an approval for every component used in the same finished product. The approvals identify sourcing candidates; they do not reserve capacity, confirm inventory or guarantee delivery. A supplier absent from this register is not demonstrated to be approved by this document.
